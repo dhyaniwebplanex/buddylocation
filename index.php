@@ -1,3 +1,4 @@
+
 <?php
 // Folder the site lives in, worked out automatically:
 //   ''         on website.test and on the live site
