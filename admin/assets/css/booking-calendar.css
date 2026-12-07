@@ -1,0 +1,1169 @@
+/* ===== CALENDAR & TIME SLOT PICKER COMPONENT ===== */
+.cal-picker-container {
+    display: flex;
+    gap: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+    .cal-picker-container {
+        flex-direction: column;
+    }
+}
+
+.cal-left-panel {
+    flex: 1.25;
+    min-width: 270px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 16px;
+    border-right: 1px solid #f1f5f9;
+}
+
+@media (max-width: 640px) {
+    .cal-left-panel {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 16px;
+    }
+}
+
+.cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cal-month-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.cal-nav-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.cal-nav-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.cal-nav-btn:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.cal-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    align-items: center;
+    justify-items: center;
+}
+
+.cal-day-cell {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    background: transparent;
+    border: none;
+}
+
+.cal-day-cell:hover:not(.disabled):not(.active) {
+    background: #eff6ff;
+    color: #2563eb;
+    transform: scale(1.08);
+}
+
+.cal-day-cell.active {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    transform: scale(1.05);
+}
+
+.cal-day-cell.focus:not(.active) {
+    outline: 2px solid #93c5fd;
+    outline-offset: -2px;
+}
+
+/* Multi-date helpers — visually attached above calendar card */
+.cal-picker-container.cal-picker-with-helpers {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-top: 0;
+}
+
+.cal-multi-helpers {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+    margin-bottom: -1px;
+    padding: 10px 12px;
+    border-radius: 12px 12px 0 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    /* allow ui-select popups to paint over the calendar below */
+    overflow: visible;
+}
+
+.cal-multi-helpers:has(+ .cal-picker-container.cal-picker-with-helpers) {
+    /* Attach flush when JS marks picker as joined */
+    margin-bottom: -1px;
+}
+
+.cal-multi-helpers-toolbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    min-height: 36px;
+}
+
+.cal-multi-helpers-actions,
+.cal-multi-helpers-pattern {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+}
+
+.cal-multi-helpers-pattern {
+    flex-wrap: nowrap;
+    position: relative;
+    z-index: 2;
+}
+
+/* Open helper selects paint above the calendar picker below */
+.cal-multi-helpers:has(.ui-select.is-open) {
+    position: relative;
+    z-index: 20;
+}
+
+.cal-multi-helpers-pattern .ui-select--compact {
+    position: relative;
+    z-index: 3;
+}
+
+/* Icon + control cluster — keeps FA lead icons aligned with 36px chrome */
+.cal-helper-control {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-height: 36px;
+}
+
+.cal-helper-control-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 36px;
+    flex: 0 0 auto;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.cal-helper-control:hover .cal-helper-control-icon,
+.cal-helper-control:focus-within .cal-helper-control-icon {
+    color: var(--brand-600, #4F46E5);
+}
+
+.cal-helper-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+    line-height: 1;
+    white-space: nowrap;
+    transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+
+.cal-helper-btn > i {
+    font-size: 11px;
+    line-height: 1;
+    color: #64748b;
+}
+
+.cal-helper-btn:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+
+.cal-helper-btn:hover > i {
+    color: var(--brand-600, #4F46E5);
+}
+
+.cal-helper-btn:focus,
+.cal-helper-btn:focus-visible {
+    outline: none;
+    border-color: var(--brand-600, #4F46E5);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-600, #4F46E5) 25%, transparent);
+}
+
+.cal-helper-sep {
+    width: 1px;
+    height: 22px;
+    background: #cbd5e1;
+    margin: 0 4px;
+    flex-shrink: 0;
+    align-self: center;
+}
+
+.cal-helper-select,
+.cal-helper-count,
+.modal-field .cal-multi-helpers .cal-helper-select,
+.modal-field .cal-multi-helpers .cal-helper-count,
+.booking-form-page .modal-field .cal-multi-helpers .cal-helper-select,
+.booking-form-page .modal-field .cal-multi-helpers .cal-helper-count,
+.admin-form-page .modal-field .cal-multi-helpers .cal-helper-select,
+.admin-form-page .modal-field .cal-multi-helpers .cal-helper-count {
+    font-size: 12px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    box-sizing: border-box;
+    line-height: 1;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    /* Beat .modal-field select/input { width: 100% } that stacked these vertically */
+    width: auto;
+    max-width: none;
+    flex: 0 0 auto;
+}
+
+.cal-helper-select,
+.modal-field .cal-multi-helpers .cal-helper-select,
+.booking-form-page .modal-field .cal-multi-helpers .cal-helper-select,
+.admin-form-page .modal-field .cal-multi-helpers .cal-helper-select {
+    padding-right: 26px;
+    cursor: pointer;
+    min-width: 4.75rem;
+}
+
+/* Preset trigger needs room for “Select all” / Month / Year labels */
+.cal-multi-helpers-actions .cal-helper-control:has([id$="DateSelectPreset"]),
+.cal-multi-helpers-actions .ui-select--compact:has([id$="DateSelectPreset"]) {
+    min-width: 7.25rem;
+}
+
+.cal-multi-helpers-actions .ui-select--compact:has([id$="DateSelectPreset"]) .ui-select-trigger {
+    min-width: 6.5rem;
+}
+
+.cal-multi-helpers-pattern .ui-select--compact:has([id$="RecurrenceFrequency"]) .ui-select-trigger {
+    min-width: 5.5rem;
+}
+
+.cal-multi-helpers-pattern .ui-select--compact:has([id$="RecurrenceWeekday"]) .ui-select-trigger {
+    min-width: 3.75rem;
+}
+
+.cal-helper-count,
+.modal-field .cal-multi-helpers .cal-helper-count,
+.booking-form-page .modal-field .cal-multi-helpers .cal-helper-count,
+.admin-form-page .modal-field .cal-multi-helpers .cal-helper-count {
+    width: 52px;
+    min-width: 52px;
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+.cal-helper-count-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    line-height: 1;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    user-select: none;
+}
+
+.cal-helper-count::-webkit-outer-spin-button,
+.cal-helper-count::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cal-multi-helpers .cal-helper-select:hover,
+.cal-multi-helpers .cal-helper-count:hover,
+.cal-multi-helpers .cal-helper-btn:hover {
+    border-color: #94a3b8 !important;
+}
+
+/* Beat global gold select/input:focus (incl. dark !important) with brand indigo */
+.cal-multi-helpers .cal-helper-select:focus,
+.cal-multi-helpers .cal-helper-select:focus-visible,
+.cal-multi-helpers .cal-helper-count:focus,
+.cal-multi-helpers .cal-helper-count:focus-visible,
+.cal-multi-helpers .cal-helper-btn:focus,
+.cal-multi-helpers .cal-helper-btn:focus-visible {
+    outline: none !important;
+    border-color: var(--brand-600, #4F46E5) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-600, #4F46E5) 25%, transparent) !important;
+}
+
+.cal-helper-hint {
+    font-size: 11px;
+    color: #b45309;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 6px 8px;
+}
+
+/* Wide: prefer one toolbar row — [All] [Clear] | [Weekly] [Wed] [4] */
+@media (min-width: 640px) {
+    .cal-multi-helpers-toolbar {
+        flex-wrap: nowrap;
+        gap: 12px;
+    }
+}
+
+/* <640: wrap toolbar as a row first; never column-stack Weekly/Wed/count */
+@media (max-width: 639px) {
+    .cal-multi-helpers {
+        padding: 10px;
+    }
+
+    .cal-multi-helpers-toolbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+    }
+
+    .cal-helper-sep {
+        display: none;
+    }
+
+    .cal-multi-helpers-actions,
+    .cal-multi-helpers-pattern {
+        width: auto;
+        max-width: 100%;
+        gap: 8px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+    }
+
+    .cal-helper-control {
+        min-height: 44px;
+    }
+
+    .cal-helper-control-icon {
+        height: 44px;
+    }
+
+    .cal-helper-btn {
+        min-height: 44px;
+        height: 44px;
+        padding: 0 12px;
+    }
+
+    .cal-helper-select,
+    .cal-helper-count,
+    .modal-field .cal-multi-helpers .cal-helper-select,
+    .modal-field .cal-multi-helpers .cal-helper-count {
+        min-height: 44px;
+        height: 44px;
+        font-size: 14px;
+        width: auto;
+        flex: 0 0 auto;
+    }
+
+    .cal-helper-count,
+    .modal-field .cal-multi-helpers .cal-helper-count {
+        width: 64px;
+        min-width: 64px;
+    }
+
+    .cal-helper-count-label {
+        font-size: 14px;
+        height: 44px;
+    }
+}
+
+[data-theme="dark"] .cal-multi-helpers,
+body.dark-mode .cal-multi-helpers,
+.dark-theme .cal-multi-helpers,
+.dark .cal-multi-helpers {
+    background: #111827;
+    border-color: #374151;
+}
+
+[data-theme="dark"] .cal-helper-btn,
+body.dark-mode .cal-helper-btn,
+.dark-theme .cal-helper-btn,
+.dark .cal-helper-btn {
+    background: #1f2937;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .cal-helper-btn:hover,
+body.dark-mode .cal-helper-btn:hover,
+.dark-theme .cal-helper-btn:hover,
+.dark .cal-helper-btn:hover {
+    background: #374151;
+    border-color: #6b7280;
+}
+
+[data-theme="dark"] .cal-multi-helpers .cal-helper-btn:focus,
+[data-theme="dark"] .cal-multi-helpers .cal-helper-btn:focus-visible,
+body.dark-mode .cal-multi-helpers .cal-helper-btn:focus,
+body.dark-mode .cal-multi-helpers .cal-helper-btn:focus-visible,
+.dark-theme .cal-multi-helpers .cal-helper-btn:focus,
+.dark-theme .cal-multi-helpers .cal-helper-btn:focus-visible,
+.dark .cal-multi-helpers .cal-helper-btn:focus,
+.dark .cal-multi-helpers .cal-helper-btn:focus-visible {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35) !important;
+}
+
+[data-theme="dark"] .cal-helper-sep,
+body.dark-mode .cal-helper-sep,
+.dark-theme .cal-helper-sep,
+.dark .cal-helper-sep {
+    background: #4b5563;
+}
+
+[data-theme="dark"] .cal-helper-select,
+body.dark-mode .cal-helper-select,
+.dark-theme .cal-helper-select,
+.dark .cal-helper-select,
+[data-theme="dark"] .cal-helper-count,
+body.dark-mode .cal-helper-count,
+.dark-theme .cal-helper-count,
+.dark .cal-helper-count {
+    background: #1f2937;
+    border-color: #4b5563;
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .cal-helper-count-label,
+body.dark-mode .cal-helper-count-label,
+.dark-theme .cal-helper-count-label,
+.dark .cal-helper-count-label,
+[data-theme="dark"] .cal-helper-control-icon,
+body.dark-mode .cal-helper-control-icon,
+.dark-theme .cal-helper-control-icon,
+.dark .cal-helper-control-icon,
+[data-theme="dark"] .cal-helper-btn > i,
+body.dark-mode .cal-helper-btn > i,
+.dark-theme .cal-helper-btn > i,
+.dark .cal-helper-btn > i {
+    color: #9ca3af;
+}
+
+[data-theme="dark"] .cal-helper-control:hover .cal-helper-control-icon,
+[data-theme="dark"] .cal-helper-control:focus-within .cal-helper-control-icon,
+body.dark-mode .cal-helper-control:hover .cal-helper-control-icon,
+body.dark-mode .cal-helper-control:focus-within .cal-helper-control-icon,
+.dark-theme .cal-helper-control:hover .cal-helper-control-icon,
+.dark-theme .cal-helper-control:focus-within .cal-helper-control-icon,
+.dark .cal-helper-control:hover .cal-helper-control-icon,
+.dark .cal-helper-control:focus-within .cal-helper-control-icon,
+[data-theme="dark"] .cal-helper-btn:hover > i,
+body.dark-mode .cal-helper-btn:hover > i,
+.dark-theme .cal-helper-btn:hover > i,
+.dark .cal-helper-btn:hover > i {
+    color: #a5b4fc;
+}
+
+[data-theme="dark"] .cal-multi-helpers .cal-helper-select:focus,
+[data-theme="dark"] .cal-multi-helpers .cal-helper-select:focus-visible,
+[data-theme="dark"] .cal-multi-helpers .cal-helper-count:focus,
+[data-theme="dark"] .cal-multi-helpers .cal-helper-count:focus-visible,
+body.dark-mode .cal-multi-helpers .cal-helper-select:focus,
+body.dark-mode .cal-multi-helpers .cal-helper-select:focus-visible,
+body.dark-mode .cal-multi-helpers .cal-helper-count:focus,
+body.dark-mode .cal-multi-helpers .cal-helper-count:focus-visible,
+.dark-theme .cal-multi-helpers .cal-helper-select:focus,
+.dark-theme .cal-multi-helpers .cal-helper-select:focus-visible,
+.dark-theme .cal-multi-helpers .cal-helper-count:focus,
+.dark-theme .cal-multi-helpers .cal-helper-count:focus-visible,
+.dark .cal-multi-helpers .cal-helper-select:focus,
+.dark .cal-multi-helpers .cal-helper-select:focus-visible,
+.dark .cal-multi-helpers .cal-helper-count:focus,
+.dark .cal-multi-helpers .cal-helper-count:focus-visible {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35) !important;
+}
+
+[data-theme="dark"] .cal-helper-hint,
+body.dark-mode .cal-helper-hint,
+.dark-theme .cal-helper-hint,
+.dark .cal-helper-hint {
+    color: #fbbf24;
+    background: #1f2937;
+    border-color: #92400e;
+}
+
+.cal-day-cell.today:not(.active) {
+    border: 2px solid #2563eb;
+    color: #2563eb;
+}
+
+.cal-day-cell.other-month {
+    color: #cbd5e1;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.cal-day-cell.disabled {
+    color: #94a3b8;
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+    background: #f8fafc;
+    text-decoration: line-through;
+}
+
+.cal-day-cell.fully-booked {
+    color: #ef4444;
+    background: #fef2f2;
+    opacity: 0.7;
+    cursor: not-allowed;
+    pointer-events: none;
+    text-decoration: line-through;
+}
+
+.cal-day-cell.sunday-disabled {
+    color: #94a3b8 !important;
+    background: #f1f5f9 !important;
+    border: 1px dashed #cbd5e1 !important;
+    font-weight: 500 !important;
+    opacity: 0.65 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    text-decoration: line-through !important;
+}
+
+.cal-weekdays span:last-child {
+    color: #94a3b8 !important;
+    font-weight: 600;
+}
+
+.cal-right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cal-slot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 6px;
+}
+
+.cal-slot-day {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.cal-tz-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 3px 8px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cal-slot-step-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cal-step-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    padding: 0;
+    white-space: nowrap;
+}
+
+.cal-step-btn {
+    border: none;
+    background: transparent;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748b;
+    padding: 2px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.cal-step-btn:hover {
+    color: #2563eb;
+}
+
+.cal-step-btn.active {
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Slot duration select — keep full background-* (not shorthand) so parent
+   .modal-field select { background: ... } cannot tile/wipe the chevron. */
+.cal-step-select,
+.modal-field select.cal-step-select,
+.booking-form-page .cal-step-select,
+.admin-form-page .cal-step-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: auto;
+    max-width: 100%;
+    height: 36px;
+    min-width: 132px;
+    padding: 0 36px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm, 6px);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--foreground);
+    background-color: var(--background);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%23737680' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px 12px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: none;
+}
+
+.cal-step-select:hover,
+.modal-field select.cal-step-select:hover {
+    border-color: #94a3b8;
+}
+
+.cal-step-select:focus,
+.modal-field select.cal-step-select:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 2px rgba(196, 151, 90, 0.25);
+}
+
+.cal-fullday-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    text-align: center;
+    height: 100%;
+    min-height: 180px;
+}
+
+.cal-fullday-title {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.cal-fullday-sub {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.cal-slots-scroll {
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.cal-slots-scroll::-webkit-scrollbar {
+    width: 5px;
+}
+
+.cal-slots-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.cal-slots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.cal-slot-chip {
+    height: 36px;
+    border-radius: 8px;
+    border: 1.5px solid #dbeafe;
+    background: #ffffff;
+    color: #1e40af;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    padding: 0 4px;
+    white-space: nowrap;
+}
+
+.cal-slot-chip:hover:not(.booked):not(.selected) {
+    background: #eff6ff;
+    border-color: #2563eb;
+    transform: translateY(-1px);
+}
+
+.cal-slot-chip.selected {
+    background: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.cal-slot-chip.in-range {
+    background: #dbeafe !important;
+    border-color: #93c5fd !important;
+    color: #1e40af !important;
+}
+
+/* ===== DARK MODE CALENDAR & TIME SLOT PICKER ===== */
+[data-theme="dark"] .cal-picker-container,
+body.dark-mode .cal-picker-container,
+.dark-theme .cal-picker-container,
+.dark .cal-picker-container {
+    background: #111827;
+    border-color: #374151;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .cal-left-panel,
+body.dark-mode .cal-left-panel,
+.dark-theme .cal-left-panel,
+.dark .cal-left-panel {
+    border-right-color: #374151;
+}
+
+[data-theme="dark"] .cal-month-title,
+body.dark-mode .cal-month-title,
+.dark-theme .cal-month-title,
+.dark .cal-month-title {
+    color: #f9fafb;
+}
+
+[data-theme="dark"] .cal-nav-btn,
+body.dark-mode .cal-nav-btn,
+.dark-theme .cal-nav-btn,
+.dark .cal-nav-btn {
+    background: #1f2937;
+    border-color: #374151;
+    color: #9ca3af;
+}
+
+[data-theme="dark"] .cal-nav-btn:hover,
+body.dark-mode .cal-nav-btn:hover,
+.dark-theme .cal-nav-btn:hover,
+.dark .cal-nav-btn:hover {
+    background: #374151;
+    color: #ffffff;
+    border-color: #4b5563;
+}
+
+[data-theme="dark"] .cal-weekdays span,
+body.dark-mode .cal-weekdays span,
+.dark-theme .cal-weekdays span,
+.dark .cal-weekdays span {
+    color: #9ca3af;
+}
+
+[data-theme="dark"] .cal-day-cell,
+body.dark-mode .cal-day-cell,
+.dark-theme .cal-day-cell,
+.dark .cal-day-cell {
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .cal-day-cell:hover:not(.disabled):not(.active),
+body.dark-mode .cal-day-cell:hover:not(.disabled):not(.active),
+.dark-theme .cal-day-cell:hover:not(.disabled):not(.active),
+.dark .cal-day-cell:hover:not(.disabled):not(.active) {
+    background: #1e3a8a;
+    color: #60a5fa;
+}
+
+[data-theme="dark"] .cal-day-cell.active,
+body.dark-mode .cal-day-cell.active,
+.dark-theme .cal-day-cell.active,
+.dark .cal-day-cell.active {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+[data-theme="dark"] .cal-day-cell.today:not(.active),
+body.dark-mode .cal-day-cell.today:not(.active),
+.dark-theme .cal-day-cell.today:not(.active),
+.dark .cal-day-cell.today:not(.active) {
+    border-color: #60a5fa;
+    color: #60a5fa;
+}
+
+[data-theme="dark"] .cal-day-cell.disabled,
+body.dark-mode .cal-day-cell.disabled,
+.dark-theme .cal-day-cell.disabled,
+.dark .cal-day-cell.disabled {
+    color: #4b5563;
+    background: #1f2937;
+}
+
+[data-theme="dark"] .cal-day-cell.sunday-disabled,
+body.dark-mode .cal-day-cell.sunday-disabled,
+.dark-theme .cal-day-cell.sunday-disabled,
+.dark .cal-day-cell.sunday-disabled {
+    color: #64748b !important;
+    background: #1f2937 !important;
+    border: 1px dashed #374151 !important;
+    opacity: 0.65 !important;
+}
+
+[data-theme="dark"] .cal-weekdays span:last-child,
+body.dark-mode .cal-weekdays span:last-child,
+.dark-theme .cal-weekdays span:last-child,
+.dark .cal-weekdays span:last-child {
+    color: #64748b !important;
+}
+
+.cal-day-cell.fully-booked {
+    color: #dc2626 !important;
+    background: #fef2f2 !important;
+    border: 1px dashed #fca5a5 !important;
+    font-weight: 700 !important;
+    opacity: 0.9 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    text-decoration: line-through !important;
+}
+
+[data-theme="dark"] .cal-day-cell.fully-booked,
+body.dark-mode .cal-day-cell.fully-booked,
+.dark-theme .cal-day-cell.fully-booked,
+.dark .cal-day-cell.fully-booked {
+    color: #f87171 !important;
+    background: rgba(239, 68, 68, 0.22) !important;
+    border: 1px dashed rgba(248, 113, 113, 0.45) !important;
+    opacity: 0.9 !important;
+}
+
+[data-theme="dark"] .cal-slot-day,
+body.dark-mode .cal-slot-day,
+.dark-theme .cal-slot-day,
+.dark .cal-slot-day {
+    color: #f9fafb;
+}
+
+[data-theme="dark"] .cal-slot-header,
+body.dark-mode .cal-slot-header,
+.dark-theme .cal-slot-header,
+.dark .cal-slot-header {
+    border-bottom-color: #374151;
+}
+
+[data-theme="dark"] .cal-slot-step-selector,
+body.dark-mode .cal-slot-step-selector,
+.dark-theme .cal-slot-step-selector,
+.dark .cal-slot-step-selector {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+[data-theme="dark"] .cal-step-label,
+body.dark-mode .cal-step-label,
+.dark-theme .cal-step-label,
+.dark .cal-step-label {
+    color: #9ca3af;
+}
+
+[data-theme="dark"] .cal-step-select,
+[data-theme="dark"] .modal-field select.cal-step-select,
+body.dark-mode .cal-step-select,
+.dark-theme .cal-step-select,
+.dark .cal-step-select {
+    background-color: #111827;
+    border-color: #4b5563;
+    color: #f3f4f6;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%239ca3af' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px 12px;
+}
+
+[data-theme="dark"] .cal-step-select:hover,
+[data-theme="dark"] .modal-field select.cal-step-select:hover,
+body.dark-mode .cal-step-select:hover,
+.dark-theme .cal-step-select:hover,
+.dark .cal-step-select:hover {
+    border-color: #6b7280;
+}
+
+[data-theme="dark"] .cal-step-select:focus,
+[data-theme="dark"] .modal-field select.cal-step-select:focus,
+body.dark-mode .cal-step-select:focus,
+.dark-theme .cal-step-select:focus,
+.dark .cal-step-select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+[data-theme="dark"] .cal-fullday-box,
+body.dark-mode .cal-fullday-box,
+.dark-theme .cal-fullday-box,
+.dark .cal-fullday-box {
+    background: #1f2937;
+    border-color: #374151;
+    color: #f9fafb;
+}
+
+[data-theme="dark"] .cal-fullday-title,
+body.dark-mode .cal-fullday-title,
+.dark-theme .cal-fullday-title,
+.dark .cal-fullday-title {
+    color: #f8fafc !important;
+}
+
+[data-theme="dark"] .cal-fullday-sub,
+body.dark-mode .cal-fullday-sub,
+.dark-theme .cal-fullday-sub,
+.dark .cal-fullday-sub {
+    color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .cal-slots-scroll::-webkit-scrollbar-thumb,
+body.dark-mode .cal-slots-scroll::-webkit-scrollbar-thumb,
+.dark-theme .cal-slots-scroll::-webkit-scrollbar-thumb,
+.dark .cal-slots-scroll::-webkit-scrollbar-thumb {
+    background: #374151;
+}
+
+[data-theme="dark"] .cal-slot-chip,
+body.dark-mode .cal-slot-chip,
+.dark-theme .cal-slot-chip,
+.dark .cal-slot-chip {
+    background: #1f2937;
+    border-color: #374151;
+    color: #93c5fd;
+}
+
+[data-theme="dark"] .cal-slot-chip:hover:not(.booked):not(.selected),
+body.dark-mode .cal-slot-chip:hover:not(.booked):not(.selected),
+.dark-theme .cal-slot-chip:hover:not(.booked):not(.selected),
+.dark .cal-slot-chip:hover:not(.booked):not(.selected) {
+    background: #1e3a8a;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .cal-slot-chip.selected,
+body.dark-mode .cal-slot-chip.selected,
+.dark-theme .cal-slot-chip.selected,
+.dark .cal-slot-chip.selected {
+    background: #2563eb !important;
+    border-color: #3b82f6 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+[data-theme="dark"] .cal-slot-chip.in-range,
+body.dark-mode .cal-slot-chip.in-range,
+.dark-theme .cal-slot-chip.in-range,
+.dark .cal-slot-chip.in-range {
+    background: #1e3a8a !important;
+    border-color: #3b82f6 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .cal-slot-chip.booked,
+body.dark-mode .cal-slot-chip.booked,
+.dark-theme .cal-slot-chip.booked,
+.dark .cal-slot-chip.booked {
+    background: rgba(245, 158, 11, 0.15) !important;
+    border: 1.5px solid rgba(245, 158, 11, 0.4) !important;
+    color: #fbbf24 !important;
+    opacity: 0.85;
+    text-decoration: line-through;
+}
+
+.cal-slot-chip.booked {
+    background: #fffbeb !important;
+    border: 1.5px solid #fde68a !important;
+    color: #d97706 !important;
+    font-weight: 600;
+    cursor: not-allowed !important;
+    opacity: 0.85;
+    text-decoration: line-through;
+    pointer-events: none;
+}
+
+/* ===== Admin brand parity (indigo) — selected / focus accents only ===== */
+
+/*
+ * Form pages force .ui-select-trigger { min-height: var(--form-input-h) } (56px).
+ * That made Weekly/Mon taller than Clear/count. Pin helper toolbar to 36px.
+ */
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-multi-helpers .ui-select--compact .ui-select-trigger,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-slot-step-selector .ui-select--compact .ui-select-trigger {
+    height: 36px !important;
+    min-height: 36px !important;
+    border-radius: 8px;
+    border-color: #cbd5e1;
+    font-size: 12px;
+    padding: 0 28px 0 10px;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-multi-helpers .ui-select--compact .ui-select-trigger:hover:not(:disabled),
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-slot-step-selector .ui-select--compact .ui-select-trigger:hover:not(:disabled) {
+    border-color: #94a3b8;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus-visible,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-multi-helpers .ui-select--compact.is-open .ui-select-trigger,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus-visible,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-slot-step-selector .ui-select--compact.is-open .ui-select-trigger {
+    outline: none !important;
+    border-color: var(--brand-600, #4F46E5) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-600, #4F46E5) 25%, transparent) !important;
+}
+
+@media (max-width: 639px) {
+    :is(body.admin-app, body.member-portal:has(.admin-shell)) :is(.admin-form-page, .booking-form-page, .modal-overlay) .cal-multi-helpers .ui-select--compact .ui-select-trigger {
+        height: 44px !important;
+        min-height: 44px !important;
+        font-size: 14px;
+    }
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-multi-helpers .cal-helper-select:focus,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-multi-helpers .cal-helper-select:focus-visible,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-multi-helpers .cal-helper-count:focus,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-multi-helpers .cal-helper-count:focus-visible,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-multi-helpers .cal-helper-btn:focus,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-multi-helpers .cal-helper-btn:focus-visible {
+    border-color: var(--brand-600) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-600) 25%, transparent) !important;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-step-select:focus,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .modal-field select.cal-step-select:focus {
+    border-color: var(--brand-600);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-600) 25%, transparent);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-slot-chip {
+    border-color: var(--brand-soft, #e0e7ff);
+    color: var(--brand-ink, #3730a3);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-slot-chip:hover:not(.booked):not(.selected) {
+    background: var(--brand-soft, #eef2ff);
+    border-color: var(--brand-600);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-slot-chip.selected {
+    background: var(--brand-600) !important;
+    border-color: var(--brand-600) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-600) 30%, transparent);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-slot-chip.in-range {
+    background: var(--brand-soft, #dbeafe) !important;
+    border-color: color-mix(in srgb, var(--brand-500) 55%, white) !important;
+    color: var(--brand-ink, #3730a3) !important;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .booking-week-strip [style*="border:1px solid"] {
+    border-color: var(--border) !important;
+}

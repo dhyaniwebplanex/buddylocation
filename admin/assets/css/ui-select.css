@@ -1,0 +1,895 @@
+/* Shared custom select popup (native <select> kept for value/validation) */
+
+.ui-select {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.ui-select--compact {
+    width: auto;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.ui-select-native {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.ui-select-trigger {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: var(--form-input-h, 40px);
+    height: var(--form-input-h, 40px);
+    margin: 0;
+    padding: 0 36px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--form-radius, var(--radius-sm, 6px));
+    background: var(--background);
+    color: var(--foreground);
+    font-size: var(--form-input-fs, 13px);
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    line-height: 1.2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%23737680' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-icon-wrap > .ui-select .ui-select-trigger {
+    padding-left: var(--form-icon-pad, 48px);
+}
+
+.ui-select-trigger.is-empty {
+    color: var(--muted-foreground);
+}
+
+.ui-select-trigger:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--border) 70%, var(--foreground));
+}
+
+.ui-select-trigger:focus,
+.ui-select-trigger:focus-visible,
+.ui-select.is-open .ui-select-trigger {
+    outline: none !important;
+    border-color: var(--brand-600, var(--navy, #4F46E5)) !important;
+    box-shadow: 0 0 0 1px var(--brand-600, var(--navy, #4F46E5)) !important;
+}
+
+/* Admin app: kit outlined chrome — ink hover, brand focus halo (beats legacy gold) */
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-trigger:hover:not(:disabled) {
+    border-color: var(--ds-control-bd-hover, var(--ink-800, #212b36));
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-trigger:focus,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-trigger:focus-visible,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select.is-open .ui-select-trigger {
+    outline: none !important;
+    border-color: var(--ds-control-bd-focus, var(--brand-600)) !important;
+    box-shadow: var(--ds-control-focus-halo, 0 0 0 1px var(--brand-600)) !important;
+}
+
+.ui-select-trigger:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.ui-select--compact .ui-select-trigger {
+    min-height: 32px;
+    height: 32px;
+    padding: 0 28px 0 8px;
+    font-size: 12px;
+    border-radius: 6px;
+    background-position: right 8px center;
+}
+
+/*
+ * Open panel stacking
+ * -------------------
+ * Float notch labels use z-index ~95 so they sit above the focus ring. Without a
+ * stacking context on every field host, those labels paint in the page context and
+ * appear *on top of* open listboxes / date panels (and over the sticky topbar while
+ * scrolling) — looks like a translucent panel. Isolate each host at z-index:0, then
+ * elevate only the open host above siblings.
+ */
+.ds-field-float,
+.ds-float-field,
+.filter-item:has(.ui-select),
+.perpage-filter-item:has(.ui-select),
+.modal-field:has(.ui-select) {
+    position: relative;
+    z-index: 0;
+}
+.ds-field-float:has(.member-combobox-list.is-open),
+.ds-float-field:has(.member-combobox-list.is-open),
+.filter-item:has(.member-combobox-list.is-open),
+.modal-field:has(.member-combobox-list.is-open),
+.ds-field-float:has(.ui-select.is-open),
+.ds-field-float:has(.ds-date-picker.is-open),
+.ds-field-float:has(.ui-select.is-open),
+.ds-field-float:has(.ds-date-picker.is-open),
+.ds-field-float:has(.ui-date-picker.is-open),
+.ds-field-float:has(.ds-time-picker.is-open),
+.ds-field-float:has(.ui-time-picker.is-open),
+.ds-float-field:has(.ui-select.is-open),
+.ds-float-field:has(.ds-date-picker.is-open),
+.ds-float-field:has(.ui-date-picker.is-open),
+.ds-float-field:has(.ds-time-picker.is-open),
+.ds-float-field:has(.ui-time-picker.is-open),
+.filter-item:has(.ui-select.is-open),
+.filter-item:has(.ds-date-picker.is-open),
+.filter-item:has(.ui-date-picker.is-open),
+.perpage-filter-item:has(.ui-select.is-open),
+.modal-field:has(.ui-select.is-open),
+.modal-field:has(.ds-date-picker.is-open),
+.modal-field:has(.ui-date-picker.is-open),
+.modal-field:has(.ds-time-picker.is-open),
+.modal-field:has(.ui-time-picker.is-open) {
+    z-index: 50;
+}
+.toolbar-controls-bar:has(.member-combobox-list.is-open),
+.ds-list-shell .toolbar:has(.member-combobox-list.is-open),
+.toolbar-controls-bar:has(.ui-select.is-open),
+
+.toolbar-controls-bar:has(.ui-select.is-open),
+.toolbar-controls-bar:has(.ds-date-picker.is-open),
+.toolbar-controls-bar:has(.ui-date-picker.is-open),
+.ds-list-shell .toolbar:has(.ui-select.is-open),
+.ds-list-shell .toolbar:has(.ds-date-picker.is-open),
+.ds-list-shell .toolbar:has(.ui-date-picker.is-open) {
+    position: relative;
+    z-index: 60;
+}
+
+.ui-select.is-open {
+    z-index: 90;
+}
+
+/*
+ * Panel + options — Design Kit `.ds-listbox-panel` / `.ds-listbox-option` parity
+ * (sample-components.css). Shared by filters, forms, and compact selects.
+ * Admin brand colors are scoped below; member portal keeps navy/gold via client-ds.
+ */
+.ui-select-list {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 100;
+    width: 100%;
+    max-height: 16rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    /* Solid surface — never translucent / blended (Design Kit .ds-listbox-panel) */
+    background-color: #fff;
+    background-color: var(--background, #fff);
+    background-image: none;
+    opacity: 1;
+    mix-blend-mode: normal;
+    isolation: isolate;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-dropdown, 0 0 2px 0 rgba(145, 158, 171, 0.24), -20px 20px 40px -4px rgba(145, 158, 171, 0.24));
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-400, #c4cdd5) transparent;
+}
+
+.ui-select-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ui-select-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ui-select-list::-webkit-scrollbar-thumb {
+    background: var(--ink-400, #c4cdd5);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.ui-select--compact .ui-select-list {
+    min-width: 130px;
+    width: max-content;
+    right: auto;
+}
+
+/* Dropup support when space below is tight */
+.ui-select.ui-select--dropup .ui-select-list {
+    top: auto;
+    bottom: calc(100% + 4px);
+    box-shadow: var(--shadow-dropdown, 0 -8px 24px rgba(0, 0, 0, 0.18));
+    animation: ui-select-in-dropup 0.12s ease-out;
+}
+
+.ui-select-list.is-open {
+    display: flex;
+    animation: ui-select-in 0.12s ease-out;
+}
+
+@keyframes ui-select-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ui-select-in-dropup {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ui-select-list [role="option"] {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: var(--radius-control, 8px);
+    background: transparent;
+    color: var(--ink-800, var(--foreground));
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease;
+}
+
+.ui-select--compact .ui-select-list [role="option"] {
+    padding: 7px 10px;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+/* Neutral grey hover pill (kit time-picker / Design Preview); not brand-soft */
+.ui-select-list [role="option"]:hover,
+.ui-select-list [role="option"].is-active {
+    background: rgb(145 158 171 / 0.08);
+    outline: none;
+}
+
+.ui-select-list [role="option"].is-selected {
+    background: var(--brand-soft, rgb(79 70 229 / 0.08));
+    color: var(--navy, var(--brand-ink, #4F46E5));
+    font-weight: 600;
+}
+
+.ui-select-list [role="option"].is-selected.is-active,
+.ui-select-list [role="option"].is-selected:hover {
+    background: var(--brand-soft-strong, rgb(79 70 229 / 0.16));
+}
+
+/* Admin: Design Kit `.ds-listbox-panel` / `.ds-listbox-option` (sample-components.css).
+   Panel: shadow only (no hairline), column + 8px gap so selected/hover pills don’t touch.
+   Options: 8×12 padding (kit `.ds-listbox-option`); Rainstream menu-option* colors below.
+   Member portal keeps navy/gold selected via the unscoped rules above. */
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-list {
+    border: 0;
+    border-color: transparent;
+    background-color: #fff;
+    background-color: var(--background, #fff);
+    background-image: none;
+    opacity: 1;
+    mix-blend-mode: normal;
+    padding: 6px;
+    border-radius: 12px;
+    flex-direction: column;
+    gap: 8px;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-list [role="option"] {
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+    color: var(--ink-800);
+}
+
+/* Status / compact panels keep denser chrome; do not inherit filter/form row gap. */
+.ui-select--compact .ui-select-list,
+.ui-select--status .ui-select-list,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--compact .ui-select-list,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list {
+    gap: 0;
+}
+
+/* Rainstream .menu-option*: unselected hover/active = ink-500/8%; selected = brand/8%;
+   selected+hover = brand/12%; text stays ink-800 (not brand purple). */
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-list [role="option"]:hover,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-list [role="option"].is-active {
+    background: rgb(145 158 171 / 0.08);
+    outline: none;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-list [role="option"].is-selected {
+    background: var(--brand-soft, rgb(79 70 229 / 0.08));
+    color: var(--ink-800, var(--foreground));
+    font-weight: 600;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-list [role="option"].is-selected.is-active,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select-list [role="option"].is-selected:hover {
+    background: color-mix(in srgb, var(--brand-600, #4F46E5) 12%, transparent);
+    color: var(--ink-800, var(--foreground));
+}
+
+.modal-field.is-invalid .ui-select-trigger {
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.18) !important;
+}
+
+/* Filter bar: default ~36px; admin list shells use 56px via admin-ds */
+.filter-item .ui-select-trigger,
+.perpage-filter-item .ui-select-trigger {
+    min-height: 36px;
+    height: 36px;
+    font-size: 12px;
+    padding: 0 32px 0 10px;
+    border-radius: 8px;
+    background-position: right 10px center;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) #tab-enquiries .filter-item .ui-select-trigger,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) #tab-enquiries .perpage-filter-item .ui-select-trigger,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ds-list-shell .filter-item .ui-select-trigger,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ds-list-shell .perpage-filter-item .ui-select-trigger {
+    min-height: var(--form-input-h, 56px);
+    height: var(--form-input-h, 56px);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 36px 0 14px;
+    border-radius: var(--radius-control, 8px);
+    background-position: right 14px center;
+}
+
+/* Keep filter panels at the shared list layer (100). Do not drop below float
+   labels (95) — host elevation above handles sibling competition. */
+.filter-item .ui-select-list,
+.perpage-filter-item .ui-select-list {
+    z-index: 100;
+}
+
+/* List-row status pills on custom triggers */
+.ui-select--compact .ui-select-trigger.st-New,
+.ui-select--compact .ui-select-trigger.st-Active,
+.ui-select--compact .ui-select-trigger.st-Closed,
+.ui-select--compact .ui-select-trigger.status-pending,
+.ui-select--compact .ui-select-trigger.status-confirmed,
+.ui-select--compact .ui-select-trigger.status-cancelled,
+.ui-select--compact .ui-select-trigger.status-completed {
+    font-weight: 600;
+    min-width: 118px;
+    max-width: 140px;
+}
+
+[data-theme="dark"] .ui-select-trigger,
+body.dark-mode .ui-select-trigger,
+.dark-theme .ui-select-trigger,
+.dark .ui-select-trigger {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%239ca3af' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-color: #111827 !important;
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px 12px;
+    border-color: #374151 !important;
+    color: #f9fafc !important;
+}
+
+[data-theme="dark"] .ui-select--compact .ui-select-trigger,
+body.dark-mode .ui-select--compact .ui-select-trigger,
+.dark-theme .ui-select--compact .ui-select-trigger,
+.dark .ui-select--compact .ui-select-trigger {
+    background-position: right 8px center;
+}
+
+[data-theme="dark"] .ui-select-trigger.is-empty,
+body.dark-mode .ui-select-trigger.is-empty,
+.dark-theme .ui-select-trigger.is-empty,
+.dark .ui-select-trigger.is-empty {
+    color: #9ca3af;
+}
+
+[data-theme="dark"] .ui-select-trigger:hover:not(:disabled),
+body.dark-mode .ui-select-trigger:hover:not(:disabled),
+.dark-theme .ui-select-trigger:hover:not(:disabled),
+.dark .ui-select-trigger:hover:not(:disabled) {
+    border-color: #6b7280;
+}
+
+[data-theme="dark"] .ui-select-trigger:focus,
+[data-theme="dark"] .ui-select-trigger:focus-visible,
+[data-theme="dark"] .ui-select.is-open .ui-select-trigger,
+body.dark-mode .ui-select-trigger:focus,
+body.dark-mode .ui-select-trigger:focus-visible,
+body.dark-mode .ui-select.is-open .ui-select-trigger,
+.dark-theme .ui-select-trigger:focus,
+.dark-theme .ui-select-trigger:focus-visible,
+.dark-theme .ui-select.is-open .ui-select-trigger,
+.dark .ui-select-trigger:focus,
+.dark .ui-select-trigger:focus-visible,
+.dark .ui-select.is-open .ui-select-trigger {
+    border-color: var(--gold, #c5a059) !important;
+    box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.3) !important;
+}
+
+[data-theme="dark"] .ui-select-list,
+body.dark-mode .ui-select-list,
+.dark-theme .ui-select-list,
+.dark .ui-select-list {
+    background: #111827;
+    border-color: #374151;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .ui-select-list [role="option"],
+body.dark-mode .ui-select-list [role="option"],
+.dark-theme .ui-select-list [role="option"],
+.dark .ui-select-list [role="option"] {
+    color: #e5e7eb;
+}
+
+[data-theme="dark"] .ui-select-list [role="option"]:hover,
+body.dark-mode .ui-select-list [role="option"]:hover,
+.dark-theme .ui-select-list [role="option"]:hover,
+.dark .ui-select-list [role="option"]:hover,
+[data-theme="dark"] .ui-select-list [role="option"].is-active,
+body.dark-mode .ui-select-list [role="option"].is-active,
+.dark-theme .ui-select-list [role="option"].is-active,
+.dark .ui-select-list [role="option"].is-active {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .ui-select-list [role="option"].is-selected,
+body.dark-mode .ui-select-list [role="option"].is-selected,
+.dark-theme .ui-select-list [role="option"].is-selected,
+.dark .ui-select-list [role="option"].is-selected {
+    color: var(--gold, #c5a059);
+}
+
+[data-theme="dark"] .ui-select-list [role="option"].is-selected.is-active,
+[data-theme="dark"] .ui-select-list [role="option"].is-selected:hover,
+body.dark-mode .ui-select-list [role="option"].is-selected.is-active,
+body.dark-mode .ui-select-list [role="option"].is-selected:hover,
+.dark-theme .ui-select-list [role="option"].is-selected.is-active,
+.dark-theme .ui-select-list [role="option"].is-selected:hover,
+.dark .ui-select-list [role="option"].is-selected.is-active,
+.dark .ui-select-list [role="option"].is-selected:hover {
+    background: rgba(197, 160, 89, 0.14);
+}
+
+[data-theme="dark"] .modal-field.is-invalid .ui-select-trigger,
+body.dark-mode .modal-field.is-invalid .ui-select-trigger,
+.dark-theme .modal-field.is-invalid .ui-select-trigger,
+.dark .modal-field.is-invalid .ui-select-trigger {
+    border-color: #f87171 !important;
+    box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25) !important;
+}
+
+/* ---- Calendar helpers row / slot step: match helper chrome, indigo focus ---- */
+.cal-multi-helpers .ui-select--compact,
+.cal-slot-step-selector .ui-select--compact {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    vertical-align: middle;
+    align-items: center;
+}
+
+.cal-multi-helpers .ui-select--compact .ui-select-trigger,
+.cal-slot-step-selector .ui-select--compact .ui-select-trigger {
+    background-color: #fff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-weight: 600;
+    min-width: 3.75rem;
+    /* Unified toolbar height (beats generic compact 32px) */
+    height: 36px;
+    min-height: 36px;
+    padding: 0 28px 0 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    background-position: right 8px center;
+    box-sizing: border-box;
+}
+
+.cal-multi-helpers .ui-select--compact .ui-select-trigger:hover:not(:disabled),
+.cal-slot-step-selector .ui-select--compact .ui-select-trigger:hover:not(:disabled) {
+    border-color: #94a3b8 !important;
+    background-color: #f8fafc;
+}
+
+.cal-multi-helpers .ui-select--compact .ui-select-trigger:focus,
+.cal-multi-helpers .ui-select--compact .ui-select-trigger:focus-visible,
+.cal-multi-helpers .ui-select--compact.is-open .ui-select-trigger,
+.cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus,
+.cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus-visible,
+.cal-slot-step-selector .ui-select--compact.is-open .ui-select-trigger {
+    outline: none !important;
+    border-color: var(--brand-600, #4F46E5) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-600, #4F46E5) 25%, transparent) !important;
+}
+
+.cal-multi-helpers .ui-select-list,
+.cal-slot-step-selector .ui-select-list {
+    z-index: 90;
+}
+
+/*
+ * Helper toolbar lists must grow to the longest option (“Select all”, Monthly, …).
+ * Base .ui-select-list uses width:100% + options width:100%, so max-content collapses
+ * to the narrow trigger (~3.75rem). Stretch panel to at least trigger width, then
+ * expand with option text (kit listbox parity: 14px rows on admin).
+ */
+.cal-multi-helpers .ui-select--compact .ui-select-list {
+    left: 0;
+    right: auto;
+    width: max-content;
+    min-width: max(100%, 10.5rem);
+}
+
+.cal-multi-helpers .ui-select--compact .ui-select-list [role="option"] {
+    width: auto;
+    min-width: 100%;
+    white-space: nowrap;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-multi-helpers .ui-select--compact .ui-select-list {
+    gap: 8px;
+    padding: 6px;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .cal-multi-helpers .ui-select--compact .ui-select-list [role="option"] {
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.cal-multi-helpers .ui-select-list [role="option"].is-selected,
+.cal-slot-step-selector .ui-select-list [role="option"].is-selected {
+    color: var(--brand-600, #4F46E5);
+}
+
+.cal-multi-helpers .ui-select-list [role="option"].is-selected:hover,
+.cal-multi-helpers .ui-select-list [role="option"].is-selected.is-active,
+.cal-slot-step-selector .ui-select-list [role="option"].is-selected:hover,
+.cal-slot-step-selector .ui-select-list [role="option"].is-selected.is-active {
+    background: color-mix(in srgb, var(--brand-600, #4F46E5) 10%, transparent);
+}
+
+[data-theme="dark"] .cal-multi-helpers .ui-select--compact .ui-select-trigger,
+body.dark-mode .cal-multi-helpers .ui-select--compact .ui-select-trigger,
+.dark-theme .cal-multi-helpers .ui-select--compact .ui-select-trigger,
+.dark .cal-multi-helpers .ui-select--compact .ui-select-trigger,
+[data-theme="dark"] .cal-slot-step-selector .ui-select--compact .ui-select-trigger,
+body.dark-mode .cal-slot-step-selector .ui-select--compact .ui-select-trigger,
+.dark-theme .cal-slot-step-selector .ui-select--compact .ui-select-trigger,
+.dark .cal-slot-step-selector .ui-select--compact .ui-select-trigger {
+    background-color: #1f2937 !important;
+    border-color: #4b5563 !important;
+    color: #e5e7eb !important;
+}
+
+[data-theme="dark"] .cal-multi-helpers .ui-select--compact .ui-select-trigger:hover:not(:disabled),
+body.dark-mode .cal-multi-helpers .ui-select--compact .ui-select-trigger:hover:not(:disabled),
+.dark-theme .cal-multi-helpers .ui-select--compact .ui-select-trigger:hover:not(:disabled),
+.dark .cal-multi-helpers .ui-select--compact .ui-select-trigger:hover:not(:disabled),
+[data-theme="dark"] .cal-slot-step-selector .ui-select--compact .ui-select-trigger:hover:not(:disabled),
+body.dark-mode .cal-slot-step-selector .ui-select--compact .ui-select-trigger:hover:not(:disabled),
+.dark-theme .cal-slot-step-selector .ui-select--compact .ui-select-trigger:hover:not(:disabled),
+.dark .cal-slot-step-selector .ui-select--compact .ui-select-trigger:hover:not(:disabled) {
+    background-color: #374151;
+    border-color: #6b7280 !important;
+}
+
+[data-theme="dark"] .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus,
+[data-theme="dark"] .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus-visible,
+[data-theme="dark"] .cal-multi-helpers .ui-select--compact.is-open .ui-select-trigger,
+body.dark-mode .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus,
+body.dark-mode .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus-visible,
+body.dark-mode .cal-multi-helpers .ui-select--compact.is-open .ui-select-trigger,
+.dark-theme .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus,
+.dark-theme .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus-visible,
+.dark-theme .cal-multi-helpers .ui-select--compact.is-open .ui-select-trigger,
+.dark .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus,
+.dark .cal-multi-helpers .ui-select--compact .ui-select-trigger:focus-visible,
+.dark .cal-multi-helpers .ui-select--compact.is-open .ui-select-trigger,
+[data-theme="dark"] .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus,
+[data-theme="dark"] .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus-visible,
+[data-theme="dark"] .cal-slot-step-selector .ui-select--compact.is-open .ui-select-trigger,
+body.dark-mode .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus,
+body.dark-mode .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus-visible,
+body.dark-mode .cal-slot-step-selector .ui-select--compact.is-open .ui-select-trigger,
+.dark-theme .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus,
+.dark-theme .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus-visible,
+.dark-theme .cal-slot-step-selector .ui-select--compact.is-open .ui-select-trigger,
+.dark .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus,
+.dark .cal-slot-step-selector .ui-select--compact .ui-select-trigger:focus-visible,
+.dark .cal-slot-step-selector .ui-select--compact.is-open .ui-select-trigger {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35) !important;
+}
+
+[data-theme="dark"] .cal-multi-helpers .ui-select-list,
+body.dark-mode .cal-multi-helpers .ui-select-list,
+.dark-theme .cal-multi-helpers .ui-select-list,
+.dark .cal-multi-helpers .ui-select-list,
+[data-theme="dark"] .cal-slot-step-selector .ui-select-list,
+body.dark-mode .cal-slot-step-selector .ui-select-list,
+.dark-theme .cal-slot-step-selector .ui-select-list,
+.dark .cal-slot-step-selector .ui-select-list {
+    background: #1f2937;
+    border-color: #4b5563;
+}
+
+[data-theme="dark"] .cal-multi-helpers .ui-select-list [role="option"].is-selected,
+body.dark-mode .cal-multi-helpers .ui-select-list [role="option"].is-selected,
+.dark-theme .cal-multi-helpers .ui-select-list [role="option"].is-selected,
+.dark .cal-multi-helpers .ui-select-list [role="option"].is-selected,
+[data-theme="dark"] .cal-slot-step-selector .ui-select-list [role="option"].is-selected,
+body.dark-mode .cal-slot-step-selector .ui-select-list [role="option"].is-selected,
+.dark-theme .cal-slot-step-selector .ui-select-list [role="option"].is-selected,
+.dark .cal-slot-step-selector .ui-select-list [role="option"].is-selected {
+    color: #93c5fd;
+}
+
+[data-theme="dark"] .cal-multi-helpers .ui-select-list [role="option"].is-selected:hover,
+[data-theme="dark"] .cal-multi-helpers .ui-select-list [role="option"].is-selected.is-active,
+body.dark-mode .cal-multi-helpers .ui-select-list [role="option"].is-selected:hover,
+body.dark-mode .cal-multi-helpers .ui-select-list [role="option"].is-selected.is-active,
+.dark-theme .cal-multi-helpers .ui-select-list [role="option"].is-selected:hover,
+.dark-theme .cal-multi-helpers .ui-select-list [role="option"].is-selected.is-active,
+.dark .cal-multi-helpers .ui-select-list [role="option"].is-selected:hover,
+.dark .cal-multi-helpers .ui-select-list [role="option"].is-selected.is-active {
+    background: rgba(59, 130, 246, 0.18);
+}
+
+@media (max-width: 639px) {
+    .cal-multi-helpers .ui-select--compact .ui-select-trigger {
+        min-height: 44px;
+        height: 44px;
+        font-size: 14px;
+        padding: 0 32px 0 12px;
+    }
+}
+
+/* ==========================================================================
+   Admin status action dropdowns — Design Kit "Status Action Dropdown" parity
+   (kit: .ds-status-select / .ds-status-select-trigger in sample-components.css)
+
+   Kit “bada” metrics ported here (sample CSS is never loaded on live):
+     width / height   10rem / --form-input-h (56px)  -> --st-w / --st-h
+     padding          15px 44px 15px 14px
+     type             16px / 24px / 400
+     border           1px transparent; hover ink-800; focus brand-600
+     field tint       soft --st-bg from current status (not border-only)
+     chevron          20px ChevronDown, ink-500 grey (kit .ds-listbox-chevron)
+     panel            radius 12, padding 4, 6px gap, rows 8×12 radius 8,
+                      14px / 600, 8px colour dot + status-coloured text
+   Tone variables (--st-c / --st-fg / --st-bg / …) come from admin-ds.css.
+   Scoped to :is(body.admin-app, body.member-portal:has(.admin-shell)).
+   ========================================================================== */
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status {
+    display: inline-block;
+    vertical-align: middle;
+    width: var(--st-w, 10rem);
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* In table cells: block-level flex so the control is vertically centred with
+   its row neighbours (no inline baseline gap). */
+:is(body.admin-app, body.member-portal:has(.admin-shell)) td > .ui-select--status,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ds-table td .ui-select--status {
+    display: flex;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: auto;
+    min-height: var(--st-h, var(--form-input-h, 56px));
+    margin: 0;
+    padding: 15px 44px 15px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control, 8px);
+    background-color: var(--st-bg);
+    background-image: none;
+    color: var(--st-fg);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-sizing: border-box;
+    box-shadow: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+/* Chevron: kit Lucide ChevronDown (20px) in a 28px hit area at right 8px —
+   muted ink-500 grey like .ds-listbox-chevron, not status-coloured. */
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger::after {
+    content: "";
+    position: absolute;
+    right: 12px; /* kit: 28px chevron button at right 8px -> 20px icon centred 22px from the edge */
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    background-color: var(--ink-500, #919eab);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+    opacity: 1;
+    transition: transform 0.2s ease, background-color 0.15s ease;
+    pointer-events: none;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status.is-open .ui-select-trigger::after {
+    transform: rotate(180deg);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger:hover:not(:disabled) {
+    background-color: var(--st-bg-hover);
+    border-color: var(--ink-800, #212b36);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger:hover:not(:disabled)::after {
+    background-color: var(--ink-800, #212b36);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger:focus,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger:focus-visible,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status.is-open .ui-select-trigger {
+    outline: none !important;
+    background-color: var(--st-bg-hover);
+    border-color: var(--brand-600, #4F46E5) !important;
+    box-shadow: 0 0 0 1px var(--brand-600, #4F46E5) !important;
+}
+
+/* Match Rainstream StatusSelect: keep status tint at full opacity while saving
+   (Visited pale mint stays light — do not fade to muddy green). */
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* Option panel — kit .ds-status-select-panel / -option */
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list {
+    top: calc(100% + 6px);
+    min-width: var(--st-w, 10rem);
+    width: max-content;
+    max-width: 20rem;
+    right: auto;
+    padding: 4px;
+    border: 1px solid rgb(223 227 232 / 0.5);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--shadow-dropdown);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status.ui-select--dropup .ui-select-list {
+    top: auto;
+    bottom: calc(100% + 6px);
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list [role="option"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--st-fg);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+    transition: background-color 0.15s ease;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list [role="option"]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--st-c);
+    flex-shrink: 0;
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list [role="option"]:hover,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list [role="option"].is-active {
+    background: var(--brand-soft, rgb(79 70 229 / 0.08));
+}
+
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list [role="option"].is-selected,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list [role="option"].is-selected:hover,
+:is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list [role="option"].is-selected.is-active {
+    background: var(--brand-soft-strong, rgb(79 70 229 / 0.16));
+    color: var(--st-fg);
+}
+
+/* Dark theme — keep the tint (base dark select rules use !important) */
+:is([data-theme="dark"] :is(body.admin-app, body.member-portal:has(.admin-shell)), :is(body.admin-app, body.member-portal:has(.admin-shell))[data-theme="dark"]) .ui-select--status .ui-select-trigger {
+    background-color: color-mix(in srgb, var(--st-c) 22%, #111827) !important;
+    border-color: color-mix(in srgb, var(--st-c) 48%, #111827) !important;
+    color: color-mix(in srgb, var(--st-c) 62%, #fff) !important;
+}
+
+:is([data-theme="dark"] :is(body.admin-app, body.member-portal:has(.admin-shell)), :is(body.admin-app, body.member-portal:has(.admin-shell))[data-theme="dark"]) .ui-select--status .ui-select-trigger:hover:not(:disabled),
+:is([data-theme="dark"] :is(body.admin-app, body.member-portal:has(.admin-shell)), :is(body.admin-app, body.member-portal:has(.admin-shell))[data-theme="dark"]) .ui-select--status.is-open .ui-select-trigger {
+    background-color: color-mix(in srgb, var(--st-c) 32%, #111827) !important;
+}
+
+:is([data-theme="dark"] :is(body.admin-app, body.member-portal:has(.admin-shell)), :is(body.admin-app, body.member-portal:has(.admin-shell))[data-theme="dark"]) .ui-select--status .ui-select-trigger:focus,
+:is([data-theme="dark"] :is(body.admin-app, body.member-portal:has(.admin-shell)), :is(body.admin-app, body.member-portal:has(.admin-shell))[data-theme="dark"]) .ui-select--status .ui-select-trigger:focus-visible,
+:is([data-theme="dark"] :is(body.admin-app, body.member-portal:has(.admin-shell)), :is(body.admin-app, body.member-portal:has(.admin-shell))[data-theme="dark"]) .ui-select--status.is-open .ui-select-trigger {
+    border-color: color-mix(in srgb, var(--st-c) 62%, #fff) !important;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--st-c) 62%, #fff) !important;
+}
+
+:is([data-theme="dark"] :is(body.admin-app, body.member-portal:has(.admin-shell)), :is(body.admin-app, body.member-portal:has(.admin-shell))[data-theme="dark"]) .ui-select--status .ui-select-list {
+    background: #111827;
+    border-color: #374151;
+}
+
+:is([data-theme="dark"] :is(body.admin-app, body.member-portal:has(.admin-shell)), :is(body.admin-app, body.member-portal:has(.admin-shell))[data-theme="dark"]) .ui-select--status .ui-select-list [role="option"] {
+    color: color-mix(in srgb, var(--st-c) 62%, #fff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger,
+    :is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-trigger::after,
+    :is(body.admin-app, body.member-portal:has(.admin-shell)) .ui-select--status .ui-select-list [role="option"] {
+        transition: none;
+    }
+}

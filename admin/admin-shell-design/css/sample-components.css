@@ -1,0 +1,3303 @@
+/**
+ * Sample kit building blocks — buttons, badges, forms, table, pagination.
+ * Scoped under body.admin-shell-sample (classes use ds- prefix).
+ */
+
+/* ===== Buttons ===== */
+body.admin-shell-sample .ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+body.admin-shell-sample .ds-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+body.admin-shell-sample .ds-btn:disabled,
+body.admin-shell-sample .ds-btn.is-loading {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none !important;
+}
+
+/* Sized by padding + line-height (matches Rainstream .btn-sm/md/lg). */
+body.admin-shell-sample .ds-btn-lg {
+  padding: 12px 24px;
+  font-size: 15px;
+  line-height: 26px;
+}
+body.admin-shell-sample .ds-btn-md {
+  padding: 5px 15px;
+  font-size: 14px;
+  line-height: 24px;
+}
+body.admin-shell-sample .ds-btn-sm {
+  padding: 3px 9px;
+  font-size: 13px;
+  line-height: 22px;
+}
+/* DS .btn-sm — glow off on sm primary/semantic only; outline keeps its own shadow rules. */
+body.admin-shell-sample .ds-btn-sm.ds-btn-primary,
+body.admin-shell-sample .ds-btn-sm.ds-btn-success,
+body.admin-shell-sample .ds-btn-sm.ds-btn-danger {
+  box-shadow: none;
+}
+
+body.admin-shell-sample .ds-btn-lg > i[class*="fa-"] {
+  font-size: 20px;
+  line-height: 1;
+}
+body.admin-shell-sample .ds-btn-md > i[class*="fa-"] {
+  font-size: 18px;
+  line-height: 1;
+}
+body.admin-shell-sample .ds-btn-sm > i[class*="fa-"] {
+  font-size: 16px;
+  line-height: 1;
+}
+
+body.admin-shell-sample .ds-btn-primary {
+  background: var(--brand-600);
+  color: var(--brand-contrast);
+  box-shadow: var(--brand-glow);
+}
+body.admin-shell-sample .ds-btn-primary:hover:not(:disabled) {
+  background: var(--brand-700);
+  box-shadow: none;
+}
+
+/* Secondary = DS .btn-outline (border-ink-500/30, soft elevation on md/lg, sm flat). */
+body.admin-shell-sample .ds-btn-outline,
+body.admin-shell-sample .ds-btn-secondary {
+  background: #fff;
+  color: var(--ink-800);
+  border: 1px solid rgb(145 158 171 / 0.3);
+  box-shadow: var(--shadow-outline);
+}
+body.admin-shell-sample .ds-btn-outline.ds-btn-sm,
+body.admin-shell-sample .ds-btn-secondary.ds-btn-sm {
+  box-shadow: none;
+}
+body.admin-shell-sample .ds-btn-outline:hover:not(:disabled),
+body.admin-shell-sample .ds-btn-outline:focus-visible:not(:disabled),
+body.admin-shell-sample .ds-btn-secondary:hover:not(:disabled),
+body.admin-shell-sample .ds-btn-secondary:focus-visible:not(:disabled) {
+  border-color: var(--ink-800);
+  background: rgb(145 158 171 / 0.05);
+  box-shadow: none;
+}
+body.admin-shell-sample .ds-btn-outline:focus-visible:not(:disabled),
+body.admin-shell-sample .ds-btn-secondary:focus-visible:not(:disabled) {
+  outline: 2px solid rgb(var(--accent-600));
+  outline-offset: 2px;
+}
+
+body.admin-shell-sample .ds-btn-success {
+  background: var(--success);
+  color: #fff;
+  box-shadow: var(--success-glow);
+}
+body.admin-shell-sample .ds-btn-success:hover:not(:disabled) {
+  background: var(--success-dark);
+  box-shadow: none;
+}
+
+body.admin-shell-sample .ds-btn-danger {
+  background: var(--danger);
+  color: #fff;
+  box-shadow: var(--danger-glow);
+}
+body.admin-shell-sample .ds-btn-danger:hover:not(:disabled) {
+  background: var(--danger-dark);
+  box-shadow: none;
+}
+
+body.admin-shell-sample .ds-btn-ghost {
+  background: transparent;
+  color: var(--ink-700);
+  box-shadow: none;
+}
+body.admin-shell-sample .ds-btn-ghost:hover:not(:disabled) {
+  background: rgb(145 158 171 / 0.1);
+}
+
+body.admin-shell-sample .ds-btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--brand-ink);
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  min-height: auto;
+  font-weight: 600;
+}
+body.admin-shell-sample .ds-btn-link:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+body.admin-shell-sample .ds-btn .ds-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ds-spin 0.6s linear infinite;
+}
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+
+.ds-btn-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ds-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+/* Icons And States — DS flex-wrap gap-3 */
+.ds-btn-row-states {
+  gap: 12px;
+}
+.ds-btn-row-label {
+  width: 72px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-600);
+}
+
+/* ===== Badges (DS pill — default lg; use lg everywhere unless dense chrome needs sm) ===== */
+body.admin-shell-sample .ds-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  min-width: 32px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: none;
+  box-sizing: border-box;
+}
+body.admin-shell-sample .ds-badge-sm {
+  min-height: 22px;
+  min-width: 22px;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-control);
+  font-size: 12px;
+  line-height: 16px;
+}
+body.admin-shell-sample .ds-badge-md {
+  min-height: 28px;
+  min-width: 28px;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  line-height: 18px;
+}
+body.admin-shell-sample .ds-badge-lg {
+  min-height: 32px;
+  min-width: 32px;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+body.admin-shell-sample .ds-badge-neutral { background: rgb(145 158 171 / 0.16); color: var(--ink-600); }
+body.admin-shell-sample .ds-badge-success { background: rgb(0 171 85 / 0.16); color: var(--success-dark); }
+body.admin-shell-sample .ds-badge-warning { background: rgb(183 129 3 / 0.16); color: var(--warning); }
+body.admin-shell-sample .ds-badge-danger { background: rgb(255 72 66 / 0.16); color: var(--danger-dark); }
+body.admin-shell-sample .ds-badge-info { background: rgb(24 144 255 / 0.16); color: var(--info); }
+body.admin-shell-sample .ds-badge-accent { background: var(--brand-soft-strong); color: var(--brand-ink); }
+
+/* Status-keyed pills (StatusBadge) */
+body.admin-shell-sample .ds-status-visited,
+body.admin-shell-sample .ds-status-completed { background: rgb(0 171 85 / 0.16); color: var(--success-dark); }
+body.admin-shell-sample .ds-status-booked,
+body.admin-shell-sample .ds-status-active { background: var(--brand-soft-strong); color: var(--brand-ink); }
+body.admin-shell-sample .ds-status-confirmed { background: rgb(24 144 255 / 0.16); color: var(--info); }
+body.admin-shell-sample .ds-status-rescheduled {
+  background: rgb(var(--accent-600) / 0.08);
+  color: var(--brand-ink);
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-600) / 0.4);
+}
+body.admin-shell-sample .ds-status-pending,
+body.admin-shell-sample .ds-status-in_progress { background: rgb(183 129 3 / 0.16); color: var(--warning); }
+body.admin-shell-sample .ds-status-missed,
+body.admin-shell-sample .ds-status-failed,
+body.admin-shell-sample .ds-status-escalated,
+body.admin-shell-sample .ds-status-no_show { background: rgb(255 72 66 / 0.16); color: var(--danger-dark); }
+body.admin-shell-sample .ds-status-cancelled {
+  background: rgb(33 43 54 / 0.08);
+  color: var(--ink-700);
+  box-shadow: inset 0 0 0 1px rgb(145 158 171 / 0.25);
+}
+body.admin-shell-sample .ds-status-discontinued,
+body.admin-shell-sample .ds-status-no-appointment,
+body.admin-shell-sample .ds-status-unknown { background: rgb(145 158 171 / 0.16); color: var(--ink-600); }
+
+/* Channel pills */
+body.admin-shell-sample .ds-channel-ui,
+body.admin-shell-sample .ds-channel-manual { background: rgb(24 144 255 / 0.16); color: var(--info); }
+body.admin-shell-sample .ds-channel-ai,
+body.admin-shell-sample .ds-channel-voice,
+body.admin-shell-sample .ds-channel-phone { background: var(--brand-soft-strong); color: var(--brand-ink); }
+body.admin-shell-sample .ds-channel-whatsapp,
+body.admin-shell-sample .ds-channel-chat { background: rgb(0 171 85 / 0.16); color: var(--success-dark); }
+body.admin-shell-sample .ds-channel-campaign { background: rgb(183 129 3 / 0.16); color: var(--warning); }
+
+body.admin-shell-sample .ds-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+body.admin-shell-sample .ds-status-dot-visited,
+body.admin-shell-sample .ds-status-dot-completed { background: var(--success); }
+body.admin-shell-sample .ds-status-dot-booked,
+body.admin-shell-sample .ds-status-dot-active,
+body.admin-shell-sample .ds-status-dot-rescheduled { background: var(--brand-600); }
+body.admin-shell-sample .ds-status-dot-confirmed { background: var(--info); }
+body.admin-shell-sample .ds-status-dot-pending,
+body.admin-shell-sample .ds-status-dot-in_progress { background: #ffc107; }
+body.admin-shell-sample .ds-status-dot-missed,
+body.admin-shell-sample .ds-status-dot-failed,
+body.admin-shell-sample .ds-status-dot-escalated,
+body.admin-shell-sample .ds-status-dot-no_show { background: var(--danger); }
+body.admin-shell-sample .ds-status-dot-cancelled,
+body.admin-shell-sample .ds-status-dot-discontinued,
+body.admin-shell-sample .ds-status-dot-no-appointment,
+body.admin-shell-sample .ds-status-dot-unknown { background: var(--ink-500); }
+
+body.admin-shell-sample .ds-status-opt-visited,
+body.admin-shell-sample .ds-status-opt-completed { color: var(--success-dark); }
+body.admin-shell-sample .ds-status-opt-booked,
+body.admin-shell-sample .ds-status-opt-active,
+body.admin-shell-sample .ds-status-opt-rescheduled { color: var(--brand-ink); }
+body.admin-shell-sample .ds-status-opt-confirmed { color: var(--info); }
+body.admin-shell-sample .ds-status-opt-pending,
+body.admin-shell-sample .ds-status-opt-in_progress { color: var(--warning); }
+body.admin-shell-sample .ds-status-opt-missed,
+body.admin-shell-sample .ds-status-opt-failed,
+body.admin-shell-sample .ds-status-opt-escalated,
+body.admin-shell-sample .ds-status-opt-no_show { color: var(--danger-dark); }
+body.admin-shell-sample .ds-status-opt-cancelled { color: var(--ink-700); }
+body.admin-shell-sample .ds-status-opt-discontinued,
+body.admin-shell-sample .ds-status-opt-no-appointment,
+body.admin-shell-sample .ds-status-opt-unknown { color: var(--ink-600); }
+
+.ds-badge-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ds-badge-size-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ds-badge-size-row:last-child { margin-bottom: 0; }
+.ds-badge-size-label {
+  width: 64px;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+/* StatusSelect — shared Select field size (DS StatusSelect / w-40) + status tint */
+body.admin-shell-sample .ds-status-select {
+  position: relative;
+  display: inline-block;
+  width: 10rem;
+  max-width: 100%;
+}
+body.admin-shell-sample .ds-status-select-trigger {
+  display: block;
+  width: 100%;
+  min-height: var(--form-input-h);
+  padding: 15px 44px 15px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  box-sizing: border-box;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+body.admin-shell-sample .ds-status-select-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.admin-shell-sample .ds-status-select-trigger:hover:not(:disabled) {
+  border-color: var(--ink-800);
+}
+body.admin-shell-sample .ds-status-select-trigger:focus-visible {
+  outline: none;
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 1px var(--brand-600);
+}
+/* Rainstream StatusSelect: disabled keeps full-opacity status tint (pale mint for
+   Visited) — only cursor changes. Opacity fade muddy-darkens the soft green. */
+body.admin-shell-sample .ds-status-select-trigger:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+body.admin-shell-sample .ds-status-select .ds-status-select-chevron {
+  pointer-events: none;
+}
+body.admin-shell-sample .ds-status-select.is-open .ds-status-select-chevron i {
+  transform: rotate(180deg);
+}
+body.admin-shell-sample .ds-status-select-panel {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  top: calc(100% + 6px);
+  width: 100%;
+  min-width: 10rem;
+  padding: 4px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgb(223 227 232 / 0.5);
+  box-shadow: var(--shadow-dropdown);
+}
+body.admin-shell-sample .ds-status-select-panel:not([hidden]) {
+  animation: ds-fade-in 0.15s ease-out;
+}
+body.admin-shell-sample .ds-status-select-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+body.admin-shell-sample .ds-status-select-option:hover,
+body.admin-shell-sample .ds-status-select-option:focus-visible,
+body.admin-shell-sample .ds-status-select-option.is-active {
+  background: var(--brand-soft);
+  outline: none;
+}
+body.admin-shell-sample .ds-status-select-option[aria-selected="true"] {
+  background: var(--brand-soft-strong);
+}
+
+body.admin-shell-sample .ds-badge-demo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  border: 1px solid var(--ink-300);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+body.admin-shell-sample .ds-badge-demo-table thead tr {
+  background: rgb(249 250 251 / 0.8);
+  border-bottom: 1px solid var(--ink-300);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-badge-demo-table th,
+body.admin-shell-sample .ds-badge-demo-table td {
+  padding: 10px 16px;
+  vertical-align: middle;
+}
+body.admin-shell-sample .ds-badge-demo-table tbody tr {
+  border-bottom: 1px solid var(--ink-300);
+  background: #fff;
+}
+body.admin-shell-sample .ds-badge-demo-table tbody tr:last-child { border-bottom: none; }
+body.admin-shell-sample .ds-badge-demo-table .ds-cell-muted { color: var(--ink-600); }
+body.admin-shell-sample .ds-badge-muted { color: var(--ink-400); }
+
+/* ===== Alerts / empty / modal (Rainstream Modal + Alert + EmptyState) ===== */
+body.admin-shell-sample .ds-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  border: none;
+  font-size: 14px;
+  line-height: 22px;
+  margin-bottom: 12px;
+}
+body.admin-shell-sample .ds-alert:last-child { margin-bottom: 0; }
+body.admin-shell-sample .ds-alert-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: block;
+}
+/* Tone tints match DS Alert.tsx (10% / warning-light 16%). */
+body.admin-shell-sample .ds-alert-info {
+  background: rgb(24 144 255 / 0.1);
+  color: #04297a;
+}
+body.admin-shell-sample .ds-alert-info .ds-alert-icon { color: var(--info); }
+body.admin-shell-sample .ds-alert-success {
+  background: rgb(0 171 85 / 0.1);
+  color: var(--success-dark);
+}
+body.admin-shell-sample .ds-alert-success .ds-alert-icon { color: var(--success); }
+body.admin-shell-sample .ds-alert-warning {
+  background: rgb(255 193 7 / 0.16);
+  color: #7a4f01;
+}
+body.admin-shell-sample .ds-alert-warning .ds-alert-icon { color: var(--warning); }
+body.admin-shell-sample .ds-alert-danger {
+  background: rgb(255 72 66 / 0.1);
+  color: #b72136;
+}
+body.admin-shell-sample .ds-alert-danger .ds-alert-icon { color: var(--danger); }
+body.admin-shell-sample .ds-alert strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  margin: 0;
+}
+body.admin-shell-sample .ds-alert p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  opacity: 0.9;
+}
+
+body.admin-shell-sample .ds-empty {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--ink-600);
+}
+body.admin-shell-sample .ds-empty-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink-200);
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-empty h3 {
+  margin: 0;
+  color: var(--ink-800);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 700;
+}
+body.admin-shell-sample .ds-empty p {
+  margin: 8px auto 0;
+  max-width: 28rem;
+  font-size: 14px;
+  line-height: 22px;
+}
+body.admin-shell-sample .ds-empty .ds-btn { margin-top: 24px; }
+/* Inline / table empty (EmptyState size=sm). */
+body.admin-shell-sample .ds-empty-sm { padding: 48px 16px; }
+body.admin-shell-sample .ds-empty-sm .ds-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+}
+body.admin-shell-sample .ds-empty-sm h3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+body.admin-shell-sample .ds-empty-sm p {
+  margin-top: 4px;
+  max-width: 24rem;
+  font-size: 12px;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-empty-sm .ds-btn { margin-top: 16px; }
+
+/* Modal: ink-800/50 + blur scrim, dialog elevation, header/body/footer. */
+body.admin-shell-sample .ds-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgb(33 43 54 / 0.5);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: ds-modal-fade-in 0.18s ease;
+}
+body.admin-shell-sample .ds-modal-backdrop.is-open { display: flex; }
+@keyframes ds-modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+body.admin-shell-sample .ds-modal {
+  width: 100%;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-dialog);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  margin: 0 auto;
+}
+body.admin-shell-sample .ds-modal-sm { max-width: 24rem; }
+body.admin-shell-sample .ds-modal-md { max-width: 28rem; }
+body.admin-shell-sample .ds-modal-wide { max-width: 28rem; }
+body.admin-shell-sample .ds-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgb(223 227 232 / 0.6);
+  flex-shrink: 0;
+}
+body.admin-shell-sample .ds-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  margin: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+body.admin-shell-sample .ds-modal-close:hover {
+  color: var(--ink-800);
+  background: var(--ink-200);
+}
+body.admin-shell-sample .ds-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 24px;
+}
+body.admin-shell-sample .ds-modal-body > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-600);
+}
+body.admin-shell-sample .ds-modal-typed { margin-top: 12px; margin-bottom: 0; }
+body.admin-shell-sample .ds-modal-typed .ds-label { font-size: 12px; font-weight: 500; color: var(--ink-700); }
+body.admin-shell-sample .ds-modal-typed-phrase {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-modal-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 4px;
+}
+body.admin-shell-sample .ds-modal-form-fields .ds-field { margin-bottom: 0; }
+body.admin-shell-sample .ds-modal-footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid rgb(223 227 232 / 0.6);
+  background: var(--ink-100);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  flex-shrink: 0;
+}
+body.admin-shell-sample .ds-modal-footer > .ds-btn { width: 100%; }
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-modal-footer {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+  body.admin-shell-sample .ds-modal-footer > .ds-btn { width: auto; }
+}
+/* Legacy alias kept for any leftover markup. */
+body.admin-shell-sample .ds-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ===== Forms (MUI-style outlined + floating labels) ===== */
+body.admin-shell-sample .ds-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+body.admin-shell-sample .ds-label { font-size: 13px; font-weight: 600; color: var(--ink-700); }
+body.admin-shell-sample .ds-hint { font-size: 12px; color: var(--ink-500); }
+body.admin-shell-sample .ds-error-text {
+  font-size: 12px;
+  color: var(--danger);
+  font-weight: 600;
+  margin: 8px 0 0 14px;
+}
+
+body.admin-shell-sample .ds-input,
+body.admin-shell-sample .ds-select,
+body.admin-shell-sample .ds-textarea {
+  width: 100%;
+  min-height: var(--form-input-h);
+  padding: 15px 14px;
+  border: 1px solid rgba(145, 158, 171, 0.32);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: var(--ink-800);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+body.admin-shell-sample .ds-input:hover:not(:disabled),
+body.admin-shell-sample .ds-select:hover:not(:disabled),
+body.admin-shell-sample .ds-textarea:hover:not(:disabled) {
+  border-color: var(--ink-800);
+}
+body.admin-shell-sample .ds-input:focus,
+body.admin-shell-sample .ds-select:focus,
+body.admin-shell-sample .ds-textarea:focus {
+  outline: none;
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 1px var(--brand-600);
+}
+body.admin-shell-sample .ds-textarea {
+  min-height: 112px;
+  padding: 22px 14px 12px;
+  resize: vertical;
+}
+body.admin-shell-sample .ds-select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23919eab' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+body.admin-shell-sample .ds-field.is-error .ds-input,
+body.admin-shell-sample .ds-field.is-error .ds-select,
+body.admin-shell-sample .ds-field.is-error .ds-textarea,
+body.admin-shell-sample .ds-field.is-error .ds-file-drop,
+body.admin-shell-sample .ds-field.is-error .ds-listbox-trigger,
+body.admin-shell-sample .ds-field.is-error .ds-listbox-multi-shell {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger);
+}
+body.admin-shell-sample .ds-field.is-error .ds-input:hover:not(:disabled),
+body.admin-shell-sample .ds-field.is-error .ds-select:hover:not(:disabled),
+body.admin-shell-sample .ds-field.is-error .ds-textarea:hover:not(:disabled),
+body.admin-shell-sample .ds-field.is-error .ds-file-drop:hover,
+body.admin-shell-sample .ds-field.is-error .ds-listbox-trigger:hover:not(:disabled),
+body.admin-shell-sample .ds-field.is-error .ds-listbox-multi-shell:hover {
+  border-color: var(--danger);
+}
+body.admin-shell-sample .ds-field.is-disabled .ds-input,
+body.admin-shell-sample .ds-field.is-disabled .ds-select,
+body.admin-shell-sample .ds-field.is-disabled .ds-textarea,
+body.admin-shell-sample .ds-field.is-disabled .ds-file-drop,
+body.admin-shell-sample .ds-field.is-disabled .ds-listbox-trigger,
+body.admin-shell-sample .ds-field.is-disabled .ds-listbox-multi-shell {
+  background: var(--ink-200, #f4f6f8);
+  color: var(--ink-500);
+  cursor: not-allowed;
+  border-color: rgba(145, 158, 171, 0.32);
+}
+body.admin-shell-sample .ds-field.is-disabled .ds-input:hover,
+body.admin-shell-sample .ds-field.is-disabled .ds-select:hover,
+body.admin-shell-sample .ds-field.is-disabled .ds-textarea:hover,
+body.admin-shell-sample .ds-field.is-disabled .ds-listbox-trigger:hover,
+body.admin-shell-sample .ds-field.is-disabled .ds-listbox-multi-shell:hover {
+  border-color: rgba(145, 158, 171, 0.32);
+}
+
+/* Floating label field shell */
+body.admin-shell-sample .ds-field.ds-field-float {
+  position: relative;
+  gap: 0;
+  margin-bottom: 0;
+}
+body.admin-shell-sample .ds-label-float {
+  position: absolute;
+  left: 10px;
+  top: calc(var(--form-input-h) / 2);
+  z-index: 1;
+  max-width: calc(100% - 2.5rem);
+  padding: 0 4px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: var(--ink-500);
+  background: transparent;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateY(-50%);
+  transition: top 0.15s, font-size 0.15s, line-height 0.15s, color 0.15s, background 0.15s;
+}
+body.admin-shell-sample .ds-field-float.ds-field-float-always .ds-label-float,
+body.admin-shell-sample .ds-field-float.is-filled .ds-label-float,
+body.admin-shell-sample .ds-field-float.is-focused .ds-label-float,
+body.admin-shell-sample .ds-field-float:focus-within .ds-label-float {
+  top: 0;
+  font-size: 12px;
+  line-height: 16px;
+  background: #fff;
+  color: var(--ink-600);
+}
+body.admin-shell-sample .ds-field-float.is-focused .ds-label-float,
+body.admin-shell-sample .ds-field-float:focus-within .ds-label-float {
+  color: var(--brand-ink, var(--brand-600));
+}
+body.admin-shell-sample .ds-field-float.is-error .ds-label-float {
+  color: var(--danger);
+}
+body.admin-shell-sample .ds-field-float.is-error.is-focused .ds-label-float,
+body.admin-shell-sample .ds-field-float.is-error:focus-within .ds-label-float {
+  color: var(--danger);
+}
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-input::placeholder,
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-textarea::placeholder,
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-listbox-multi-input::placeholder,
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-listbox-search::placeholder {
+  color: transparent;
+}
+
+/* Native select — hide empty display text under resting float label */
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-select {
+  color: transparent;
+}
+body.admin-shell-sample .ds-field-float.is-filled .ds-select,
+body.admin-shell-sample .ds-field-float.is-focused .ds-select,
+body.admin-shell-sample .ds-field-float:focus-within .ds-select {
+  color: var(--ink-800);
+}
+
+/* Date/time — hide native empty display so it doesn't overlap floating label;
+   full-width hit target + showPicker() opens native picker from anywhere on the shell */
+body.admin-shell-sample .ds-field-float .ds-input-adorn-wrap:has(input[type="date"]),
+body.admin-shell-sample .ds-field-float .ds-input-adorn-wrap:has(input[type="time"]) {
+  cursor: pointer;
+}
+body.admin-shell-sample .ds-field-float input[type="date"],
+body.admin-shell-sample .ds-field-float input[type="time"] {
+  position: relative;
+  display: block;
+  width: 100%;
+  color-scheme: light;
+  padding-right: 40px;
+  cursor: pointer;
+}
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) input[type="date"],
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) input[type="time"] {
+  color: transparent;
+}
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) input[type="date"]::-webkit-datetime-edit,
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) input[type="time"]::-webkit-datetime-edit,
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+  color: transparent;
+}
+body.admin-shell-sample .ds-field-float.is-filled input[type="date"],
+body.admin-shell-sample .ds-field-float.is-filled input[type="time"],
+body.admin-shell-sample .ds-field-float.is-focused input[type="date"],
+body.admin-shell-sample .ds-field-float.is-focused input[type="time"],
+body.admin-shell-sample .ds-field-float:focus-within input[type="date"],
+body.admin-shell-sample .ds-field-float:focus-within input[type="time"] {
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-field-float.is-filled input[type="date"]::-webkit-datetime-edit,
+body.admin-shell-sample .ds-field-float.is-filled input[type="time"]::-webkit-datetime-edit,
+body.admin-shell-sample .ds-field-float.is-focused input[type="date"]::-webkit-datetime-edit,
+body.admin-shell-sample .ds-field-float.is-focused input[type="time"]::-webkit-datetime-edit,
+body.admin-shell-sample .ds-field-float:focus-within input[type="date"]::-webkit-datetime-edit,
+body.admin-shell-sample .ds-field-float:focus-within input[type="time"]::-webkit-datetime-edit {
+  color: inherit;
+}
+body.admin-shell-sample .ds-field-float.is-disabled input[type="date"],
+body.admin-shell-sample .ds-field-float.is-disabled input[type="time"] {
+  color: var(--ink-500);
+  cursor: not-allowed;
+}
+body.admin-shell-sample .ds-field-float input[type="date"]::-webkit-calendar-picker-indicator,
+body.admin-shell-sample .ds-field-float input[type="time"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+  opacity: 0.72;
+  pointer-events: auto;
+  z-index: 2;
+}
+body.admin-shell-sample .ds-field-float input[type="date"]::-webkit-calendar-picker-indicator:hover,
+body.admin-shell-sample .ds-field-float input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Time picker — DS menu-panel columns (hours / minutes / AM·PM) */
+body.admin-shell-sample .ds-time-picker {
+  display: block;
+}
+body.admin-shell-sample .ds-time-picker .ds-input-time-display {
+  padding-right: 52px;
+  cursor: text;
+}
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-time-picker .ds-input-time-display::placeholder {
+  color: transparent;
+}
+body.admin-shell-sample .ds-time-picker.is-open .ds-input-time-display {
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-time-picker-panel {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  top: calc(100% + 4px);
+  width: 220px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow-dropdown);
+  animation: ds-fade-in 0.15s ease-out;
+}
+body.admin-shell-sample .ds-time-picker-columns {
+  display: flex;
+  gap: 4px;
+}
+body.admin-shell-sample .ds-time-picker-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+body.admin-shell-sample .ds-time-picker-scroll {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+body.admin-shell-sample .ds-time-picker-scroll:hover {
+  background: rgb(145 158 171 / 0.08);
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-time-picker-list {
+  max-height: 14rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 2px 0;
+}
+body.admin-shell-sample .ds-time-picker-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--ink-800);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+body.admin-shell-sample .ds-time-picker-option:hover,
+body.admin-shell-sample .ds-time-picker-option.is-active {
+  background: rgb(145 158 171 / 0.08);
+}
+body.admin-shell-sample .ds-time-picker-option.is-selected {
+  background: rgb(var(--accent-600) / 0.08);
+  font-weight: 600;
+}
+body.admin-shell-sample .ds-time-picker-option.is-selected:hover,
+body.admin-shell-sample .ds-time-picker-option.is-selected.is-active {
+  background: rgb(var(--accent-600) / 0.12);
+}
+body.admin-shell-sample .ds-field.is-disabled .ds-time-picker .ds-input-time-display,
+body.admin-shell-sample .ds-field.is-disabled .ds-time-picker-btn {
+  cursor: not-allowed;
+}
+
+/* Date picker — DS calendar popover */
+body.admin-shell-sample .ds-date-picker {
+  display: block;
+}
+body.admin-shell-sample .ds-date-picker .ds-input-date-display {
+  padding-right: 52px;
+  cursor: text;
+}
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-date-picker .ds-input-date-display::placeholder {
+  color: transparent;
+}
+body.admin-shell-sample .ds-date-picker.is-open .ds-input-date-display {
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-date-picker-panel {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  top: calc(100% + 4px);
+  width: 296px;
+  max-width: calc(100vw - 2rem);
+  padding: 10px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow-dropdown);
+  animation: ds-fade-in 0.15s ease-out;
+}
+body.admin-shell-sample .ds-date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-bottom: 8px;
+}
+body.admin-shell-sample .ds-date-picker-month-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--ink-800);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+body.admin-shell-sample .ds-date-picker-month-btn:hover {
+  background: rgb(145 158 171 / 0.08);
+}
+body.admin-shell-sample .ds-date-picker-month-btn i {
+  font-size: 11px;
+  color: var(--ink-600);
+  transition: transform 0.15s;
+}
+body.admin-shell-sample .ds-date-picker-month-btn.is-open i {
+  transform: rotate(180deg);
+}
+body.admin-shell-sample .ds-date-picker-nav {
+  display: flex;
+  align-items: center;
+}
+body.admin-shell-sample .ds-date-picker-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-600);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+body.admin-shell-sample .ds-date-picker-nav-btn:hover {
+  background: rgb(145 158 171 / 0.08);
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-date-picker-weekdays,
+body.admin-shell-sample .ds-date-picker-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-items: center;
+}
+body.admin-shell-sample .ds-date-picker-weekdays {
+  padding-bottom: 4px;
+}
+body.admin-shell-sample .ds-date-picker-weekday {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--ink-500);
+}
+/* Day cells: current = ink-800; adjacent/outside = ink-400 (DS text-ink-400);
+   selected/today = thin brand circle outline (Design Preview). */
+body.admin-shell-sample .ds-date-picker-day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 1px 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--ink-800);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+body.admin-shell-sample .ds-date-picker-day.is-outside {
+  color: var(--ink-400, #c4cdd5);
+}
+body.admin-shell-sample .ds-date-picker-day:hover:not(:disabled):not(.is-selected) {
+  background: rgb(145 158 171 / 0.12);
+}
+body.admin-shell-sample .ds-date-picker-day.is-today:not(.is-selected) {
+  border-color: rgb(var(--accent-600));
+}
+body.admin-shell-sample .ds-date-picker-day.is-selected {
+  background: transparent;
+  color: var(--ink-800);
+  font-weight: 500;
+  border-color: rgb(var(--accent-600));
+}
+body.admin-shell-sample .ds-date-picker-day.is-selected.is-outside {
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-date-picker-day.is-selected:hover {
+  background: rgb(var(--accent-600) / 0.06);
+}
+body.admin-shell-sample .ds-date-picker-day:focus-visible {
+  box-shadow: 0 0 0 2px rgb(var(--accent-600) / 0.35);
+}
+body.admin-shell-sample .ds-date-picker-day:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+body.admin-shell-sample .ds-date-picker-months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+body.admin-shell-sample .ds-date-picker-month-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-800);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+body.admin-shell-sample .ds-date-picker-month-option:hover {
+  background: rgb(145 158 171 / 0.08);
+}
+body.admin-shell-sample .ds-date-picker-month-option.is-selected {
+  background: rgb(var(--accent-600) / 0.08);
+  font-weight: 600;
+}
+body.admin-shell-sample .ds-field.is-disabled .ds-date-picker .ds-input-date-display,
+body.admin-shell-sample .ds-field.is-disabled .ds-date-picker-btn {
+  cursor: not-allowed;
+}
+
+body.admin-shell-sample .ds-field-float .ds-textarea + .ds-error-text,
+body.admin-shell-sample .ds-field-float .ds-input + .ds-error-text,
+body.admin-shell-sample .ds-field-float .ds-select + .ds-error-text,
+body.admin-shell-sample .ds-field-float .ds-listbox + .ds-error-text,
+body.admin-shell-sample .ds-field-float .ds-time-picker + .ds-error-text,
+body.admin-shell-sample .ds-field-float .ds-date-picker + .ds-error-text,
+body.admin-shell-sample .ds-field-float .ds-file-drop + .ds-error-text,
+body.admin-shell-sample .ds-field-float .ds-input-adorn-wrap + .ds-error-text {
+  margin-left: 14px;
+}
+
+/* Password adornment */
+body.admin-shell-sample .ds-input-adorn-wrap {
+  position: relative;
+  display: block;
+}
+body.admin-shell-sample .ds-input.ds-input-adorned {
+  padding-right: 52px;
+}
+body.admin-shell-sample .ds-input-adorn-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-600);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+body.admin-shell-sample .ds-input-adorn-btn:hover:not(:disabled) {
+  background: rgba(145, 158, 171, 0.08);
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-input-adorn-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Dashed file drop (FileInput-style) */
+body.admin-shell-sample .ds-file-drop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--form-input-h);
+  padding: 12px 14px;
+  border: 1px dashed var(--ink-400, #c4cdd5);
+  border-radius: var(--radius-control);
+  background: rgba(244, 246, 248, 0.6);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+body.admin-shell-sample .ds-file-drop:hover {
+  border-color: var(--ink-800);
+}
+body.admin-shell-sample .ds-field-float:focus-within .ds-file-drop,
+body.admin-shell-sample .ds-field-float.is-focused .ds-file-drop {
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 1px var(--brand-600);
+}
+body.admin-shell-sample .ds-file-native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+body.admin-shell-sample .ds-file-drop-icon {
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-file-drop-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-500);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.admin-shell-sample .ds-file-drop:has(.ds-file-native:focus-visible) {
+  outline: none;
+}
+
+/* Listbox — Select / Combobox / MultiSelect (DS menu-panel) */
+body.admin-shell-sample .ds-listbox {
+  position: relative;
+  width: 100%;
+}
+body.admin-shell-sample .ds-listbox-trigger {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+body.admin-shell-sample .ds-listbox-trigger:disabled,
+body.admin-shell-sample .ds-listbox-multi-input:disabled {
+  cursor: not-allowed;
+}
+body.admin-shell-sample .ds-listbox-single .ds-listbox-trigger {
+  /* DS Select `!pr-11` (2.75rem) — room for 28px chevron + right-2 */
+  padding-right: 2.75rem;
+}
+body.admin-shell-sample .ds-listbox-single.has-clear .ds-listbox-trigger,
+body.admin-shell-sample .ds-listbox-single:has(.ds-listbox-clear:not([hidden])) .ds-listbox-trigger {
+  /* DS Select `!pr-[4.5rem]` — clear (26–28) + chevron (28) + right-2 */
+  padding-right: 4.5rem;
+}
+body.admin-shell-sample .ds-listbox-display {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-listbox-single:not(.is-filled) .ds-listbox-display {
+  color: transparent;
+}
+/* Listbox / combobox — hide trigger text under resting float label (same as date/time) */
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-listbox-single .ds-listbox-display {
+  color: transparent;
+}
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-listbox-combobox .ds-listbox-search {
+  color: transparent;
+}
+body.admin-shell-sample .ds-field-float.is-filled .ds-listbox-combobox .ds-listbox-search,
+body.admin-shell-sample .ds-field-float.is-focused .ds-listbox-combobox .ds-listbox-search,
+body.admin-shell-sample .ds-field-float:focus-within .ds-listbox-combobox .ds-listbox-search {
+  color: var(--ink-800);
+}
+/* Combobox — resting float label shares the input centerline; hide search icon & use normal inset */
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-listbox-combobox .ds-listbox-leading {
+  opacity: 0;
+}
+body.admin-shell-sample .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-listbox-combobox .ds-listbox-search {
+  padding-left: 14px;
+}
+body.admin-shell-sample .ds-field-float.is-filled:has(.ds-listbox-combobox) .ds-label-float,
+body.admin-shell-sample .ds-field-float.is-focused:has(.ds-listbox-combobox) .ds-label-float,
+body.admin-shell-sample .ds-field-float:focus-within:has(.ds-listbox-combobox) .ds-label-float {
+  left: 38px;
+}
+/*
+ * Listbox adornments — match DS Select/Combobox (lucide X 18 + ChevronDown 20,
+ * stroke 2, text-ink-500, rounded-full p-1 hit targets, absolute right-2).
+ * Measured on design-preview: chevron btn 28×28 @ right 8px; clear btn ~26×28
+ * @ right 36px; glyph gap ~8px; svgRight ~12px from field edge.
+ */
+body.admin-shell-sample .ds-listbox-chevron,
+body.admin-shell-sample .ds-listbox-clear {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink-500); /* #919eab — DS text-ink-500 / muted gray */
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  box-sizing: border-box;
+  line-height: 0;
+}
+body.admin-shell-sample .ds-listbox-chevron {
+  right: 8px; /* DS right-2 */
+  transition: background 0.15s, color 0.15s;
+}
+body.admin-shell-sample .ds-listbox-chevron:hover:not(:disabled),
+body.admin-shell-sample .ds-listbox-clear:hover:not(:disabled) {
+  background: rgb(145 158 171 / 0.1);
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-listbox-chevron svg,
+body.admin-shell-sample .ds-listbox-clear svg,
+body.admin-shell-sample .ds-listbox-chevron i,
+body.admin-shell-sample .ds-listbox-clear i {
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+/* Lucide ChevronDown size={20}; FA fallback sized to match */
+body.admin-shell-sample .ds-listbox-chevron svg {
+  width: 20px;
+  height: 20px;
+}
+body.admin-shell-sample .ds-listbox-chevron i {
+  font-size: 14px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Lucide X size={18} */
+body.admin-shell-sample .ds-listbox-clear svg {
+  width: 18px;
+  height: 18px;
+}
+body.admin-shell-sample .ds-listbox-clear i {
+  font-size: 14px;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body.admin-shell-sample .ds-listbox.is-open .ds-listbox-chevron svg,
+body.admin-shell-sample .ds-listbox.is-open .ds-listbox-chevron i {
+  transform: rotate(180deg);
+}
+body.admin-shell-sample .ds-listbox-leading {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: var(--ink-500);
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+body.admin-shell-sample .ds-listbox-combobox .ds-listbox-search {
+  padding-left: 44px;
+  padding-right: 2.75rem;
+}
+/* Combobox with clear + chevron (Design Preview Select adornments) */
+body.admin-shell-sample .ds-listbox-combobox:has(.ds-listbox-chevron) .ds-listbox-search {
+  padding-right: 2.75rem;
+}
+body.admin-shell-sample .ds-listbox-combobox.has-clear:has(.ds-listbox-chevron) .ds-listbox-search,
+body.admin-shell-sample .ds-listbox-combobox:has(.ds-listbox-clear:not([hidden])):has(.ds-listbox-chevron) .ds-listbox-search {
+  padding-right: 4.5rem;
+}
+body.admin-shell-sample .ds-listbox-clear {
+  z-index: 2;
+}
+/* `display: inline-flex` above would otherwise override the UA [hidden] rule */
+body.admin-shell-sample .ds-listbox-clear[hidden] {
+  display: none !important;
+}
+/* Clear left of chevron: DS absolute stack — chevron @ right 8, clear @ right 36 */
+body.admin-shell-sample .ds-listbox:has(.ds-listbox-chevron) .ds-listbox-clear {
+  right: 36px;
+}
+body.admin-shell-sample .ds-listbox:not(:has(.ds-listbox-chevron)) .ds-listbox-clear {
+  right: 8px;
+}
+/* Panel + options — live ui-select-list parity: column + 8px gap so
+   selected/hover pills don’t touch; option pad 8×12; panel pad 6px. */
+body.admin-shell-sample .ds-listbox-panel {
+  position: absolute;
+  z-index: 40;
+  left: 0;
+  top: calc(100% + 4px);
+  width: 100%;
+  max-height: 16rem;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow-dropdown);
+  animation: ds-fade-in 0.15s ease-out;
+}
+/* display:flex only when open — keep UA [hidden] { display:none } working */
+body.admin-shell-sample .ds-listbox-panel:not([hidden]) {
+  display: flex;
+}
+body.admin-shell-sample .ds-listbox-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--ink-800);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+/* Rainstream styles.css .menu-option*:
+   hover/active = ink-500/8% grey; selected = brand-600/8% + semibold; selected+active = brand-600/12%.
+   Text stays ink-800 (not brand-ink). */
+body.admin-shell-sample .ds-listbox-option:hover,
+body.admin-shell-sample .ds-listbox-option.is-active {
+  background: rgba(145, 158, 171, 0.08);
+  outline: none;
+}
+body.admin-shell-sample .ds-listbox-option.is-selected {
+  background: rgb(var(--accent-600) / 0.08); /* bg-brand-600/[0.08] */
+  color: var(--ink-800);
+  font-weight: 600;
+}
+body.admin-shell-sample .ds-listbox-option.is-selected.is-active,
+body.admin-shell-sample .ds-listbox-option.is-selected:hover {
+  background: rgb(var(--accent-600) / 0.12); /* hover:bg-brand-600/[0.12] */
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-listbox-option-check {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--brand-ink);
+  opacity: 0;
+}
+body.admin-shell-sample .ds-listbox-option.is-selected .ds-listbox-option-check {
+  opacity: 1;
+}
+body.admin-shell-sample .ds-listbox-multi-shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--form-input-h);
+  height: auto;
+  padding: 10px 2.75rem 10px 14px;
+  cursor: text;
+}
+body.admin-shell-sample .ds-listbox-multi.has-clear .ds-listbox-multi-shell,
+body.admin-shell-sample .ds-listbox-multi:has(.ds-listbox-clear:not([hidden])) .ds-listbox-multi-shell {
+  padding-right: 4.5rem;
+}
+body.admin-shell-sample .ds-listbox-multi-shell .ds-listbox-chevron {
+  top: 50%;
+}
+body.admin-shell-sample .ds-listbox-chips {
+  display: contents;
+}
+body.admin-shell-sample .ds-listbox-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 3px 4px 3px 10px;
+  border-radius: 9999px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+body.admin-shell-sample .ds-listbox-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+body.admin-shell-sample .ds-listbox-chip-remove:hover {
+  background: var(--brand-soft-strong);
+}
+body.admin-shell-sample .ds-listbox-multi-input {
+  flex: 1;
+  min-width: 6rem;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-800);
+  padding: 2px 0;
+}
+body.admin-shell-sample .ds-listbox-multi-input::placeholder {
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-listbox-multi.is-filled .ds-listbox-multi-input::placeholder,
+body.admin-shell-sample .ds-field-float.is-filled .ds-listbox-multi-input::placeholder {
+  color: transparent;
+}
+body.admin-shell-sample .ds-listbox-empty {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--ink-500);
+}
+
+body.admin-shell-sample .ds-check-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  font-size: 14px;
+  color: var(--ink-700);
+}
+body.admin-shell-sample .ds-check-row.ds-control-row {
+  margin-left: -8px;
+}
+body.admin-shell-sample .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+body.admin-shell-sample .ds-control-label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--ink-800);
+  font-size: 14px;
+}
+body.admin-shell-sample .ds-control-label:has(.peer:disabled) {
+  cursor: not-allowed;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-control-text {
+  padding: 0 4px 0 2px;
+}
+/* MUI Minimal control halo (checkbox / radio / switch) */
+body.admin-shell-sample .ds-control-halo {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
+}
+/* Tailwind named group class is literally "group/control" — slash must be escaped in CSS */
+body.admin-shell-sample .group\/control:hover .ds-control-halo,
+body.admin-shell-sample .ds-switch-btn:hover:not(:disabled) .ds-switch-halo {
+  background: rgb(var(--accent-600) / 0.12);
+}
+body.admin-shell-sample .group\/control:active .ds-control-halo,
+body.admin-shell-sample .ds-switch-btn:active:not(:disabled) .ds-switch-halo {
+  background: rgb(var(--accent-600) / 0.24);
+}
+body.admin-shell-sample .peer:focus-visible + .ds-control-halo,
+body.admin-shell-sample .group\/control:focus-visible .ds-control-halo,
+body.admin-shell-sample .ds-switch-btn:focus-visible .ds-switch-halo {
+  background: rgb(var(--accent-600) / 0.2);
+  box-shadow: 0 0 0 2px rgb(var(--accent-600) / 0.4);
+}
+body.admin-shell-sample .ds-check-halo {
+  margin: -8px 0;
+}
+body.admin-shell-sample .ds-check-mark {
+  display: block;
+  color: var(--ink-500);
+  transition: color 0.2s;
+}
+body.admin-shell-sample .peer:checked + .ds-control-halo .ds-check-mark,
+body.admin-shell-sample .peer:indeterminate + .ds-control-halo .ds-check-mark {
+  color: var(--brand-ink);
+}
+body.admin-shell-sample .peer:disabled + .ds-control-halo .ds-check-mark {
+  color: var(--ink-400);
+}
+body.admin-shell-sample .ds-check-glyph-on {
+  display: none;
+}
+body.admin-shell-sample .peer:checked + .ds-control-halo .ds-check-glyph-off,
+body.admin-shell-sample .peer:indeterminate + .ds-control-halo .ds-check-glyph-off {
+  display: none;
+}
+body.admin-shell-sample .peer:checked + .ds-control-halo .ds-check-glyph-on {
+  display: block;
+}
+body.admin-shell-sample .peer:disabled + .ds-control-halo,
+body.admin-shell-sample .ds-switch-btn:disabled .ds-switch-halo,
+body.admin-shell-sample .ds-switch-btn:disabled:hover .ds-switch-halo {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.admin-shell-sample .ds-radio-mark {
+  display: block;
+  color: var(--ink-500);
+  transition: color 0.2s;
+}
+body.admin-shell-sample .peer:checked + .ds-control-halo .ds-radio-mark {
+  color: var(--brand-ink);
+}
+body.admin-shell-sample .peer:disabled + .ds-control-halo .ds-radio-mark {
+  color: var(--ink-400);
+}
+body.admin-shell-sample .ds-radio-dot {
+  transform: scale(0);
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 0.2s;
+}
+body.admin-shell-sample .peer:checked + .ds-control-halo .ds-radio-dot {
+  transform: scale(1);
+}
+/* Switch — 34×14 track, 20px thumb in 38px halo */
+body.admin-shell-sample .ds-switch-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 58px;
+  height: 38px;
+  margin-left: -12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 9999px;
+}
+body.admin-shell-sample .ds-switch-btn:disabled {
+  cursor: not-allowed;
+}
+body.admin-shell-sample .ds-switch-btn:focus-visible {
+  outline: none;
+}
+body.admin-shell-sample .ds-switch-track {
+  position: absolute;
+  z-index: 0;
+  left: 12px;
+  top: 12px;
+  width: 34px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--ink-500);
+  transition: background-color 0.2s ease-out;
+}
+body.admin-shell-sample .ds-switch-btn[aria-checked="true"] .ds-switch-track {
+  background: rgb(var(--accent-600) / 0.5);
+}
+body.admin-shell-sample .ds-switch-btn:disabled .ds-switch-track {
+  background: rgb(145 158 171 / 0.25);
+}
+body.admin-shell-sample .ds-switch-halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  transition: transform 0.2s ease-out, background-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+body.admin-shell-sample .ds-switch-btn[aria-checked="true"] .ds-switch-halo {
+  transform: translateX(20px);
+}
+body.admin-shell-sample .ds-switch-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3);
+  transition: background-color 0.2s;
+}
+body.admin-shell-sample .ds-switch-btn[aria-checked="true"] .ds-switch-thumb {
+  background: var(--brand-600);
+}
+body.admin-shell-sample .ds-switch-btn:disabled .ds-switch-thumb {
+  background: var(--ink-400);
+}
+
+.ds-form-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+.ds-form-card-head .kit-card-title { margin: 0 0 4px; }
+.ds-form-card-head .kit-card-sub { margin: 0; }
+.ds-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 4px;
+}
+.ds-form-grid .ds-field-span-2 {
+  grid-column: 1 / -1;
+}
+.ds-form-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  .ds-form-grid { grid-template-columns: 1fr; }
+  .ds-form-grid .ds-field-span-2 { grid-column: auto; }
+}
+
+/* Helper text options (Form controls — sample reference cards) */
+.ds-hint-options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding-top: 4px;
+}
+@media (min-width: 640px) {
+  .ds-hint-options-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .ds-hint-options-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.ds-hint-option {
+  border-radius: 12px;
+  border: 1px dashed rgba(145, 158, 171, 0.72);
+  padding: 16px;
+}
+.ds-hint-option.is-chosen {
+  border-style: solid;
+  border-color: var(--brand-600);
+  background: rgb(from var(--brand-600) r g b / 0.04);
+}
+@supports not (background: rgb(from red r g b / 0.04)) {
+  .ds-hint-option.is-chosen {
+    background: color-mix(in srgb, var(--brand-600) 4%, transparent);
+  }
+}
+.ds-hint-option-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-800);
+}
+.ds-hint-option-note {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-500);
+}
+.ds-hint-chosen-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  background: var(--brand-600);
+  color: var(--brand-contrast, #fff);
+}
+.ds-hint-section-line {
+  margin: -8px 0 16px;
+}
+.ds-hint-option-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+body.admin-shell-sample .ds-field-float .ds-hint-inset {
+  margin: 8px 0 0 14px;
+}
+body.admin-shell-sample .ds-field-float.ds-hint-focus-only .ds-hint-inset {
+  display: none;
+}
+body.admin-shell-sample .ds-field-float.ds-hint-focus-only:focus-within .ds-hint-inset {
+  display: block;
+}
+/* HintTooltip: outer anchor (-top-3 right-2.5 bg-white px-0.5) + relative tip wrap */
+body.admin-shell-sample .ds-hint-tip-anchor {
+  position: absolute;
+  top: -12px;
+  right: 10px;
+  z-index: 2;
+  padding: 0 2px;
+  background: #fff;
+}
+body.admin-shell-sample .ds-hint-tip-wrap {
+  position: relative;
+  display: inline-flex;
+}
+body.admin-shell-sample .ds-hint-tip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  line-height: 0;
+  transition: color 0.15s;
+}
+body.admin-shell-sample .ds-hint-tip-btn:hover,
+body.admin-shell-sample .ds-hint-tip-btn:focus-visible {
+  color: var(--ink-800);
+  outline: none;
+}
+body.admin-shell-sample .ds-hint-tip-icon {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+body.admin-shell-sample .ds-hint-tip-bubble {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  z-index: 40;
+  display: none;
+  width: max-content;
+  max-width: min(16rem, calc(100vw - 1rem));
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  background: var(--ink-800);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  box-shadow: var(--shadow-dropdown);
+  pointer-events: none;
+}
+body.admin-shell-sample .ds-hint-tip-wrap:hover .ds-hint-tip-bubble,
+body.admin-shell-sample .ds-hint-tip-wrap:focus-within .ds-hint-tip-bubble,
+body.admin-shell-sample .ds-hint-tip-bubble.is-visible {
+  display: block;
+}
+
+/* ===== Filters / table / pagination ===== */
+body.admin-shell-sample .ds-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  padding: 14px;
+  background: var(--ink-100);
+  border-radius: 12px;
+}
+body.admin-shell-sample .ds-filter-item { display: flex; flex-direction: column; gap: 4px; min-width: 160px; flex: 1; }
+body.admin-shell-sample .ds-filter-item .ds-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+body.admin-shell-sample .ds-filter-item .ds-input,
+body.admin-shell-sample .ds-filter-item .ds-select { min-height: 40px; }
+
+/* Data Table demo — Rainstream TableSection layout */
+body.admin-shell-sample .ds-table-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+body.admin-shell-sample .ds-table-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+body.admin-shell-sample .ds-table-mode-hint {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-table-tabs {
+  margin-bottom: 0;
+}
+body.admin-shell-sample .ds-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--brand-200, rgb(var(--accent-600) / 0.24));
+  background: var(--brand-50, rgb(var(--accent-600) / 0.06));
+}
+body.admin-shell-sample .ds-bulk-bar[hidden] { display: none !important; }
+body.admin-shell-sample .ds-bulk-count {
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+body.admin-shell-sample .ds-table-card {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+body.admin-shell-sample .ds-table-toolbar {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-800);
+}
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-table-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+/* PageSizeSelect — DS: flex gap-4 text-sm; Select w-[100px] uses full .input
+ * (56×100, py-15px / px-3.5 / !pr-11, text-base). Do not shrink the trigger. */
+body.admin-shell-sample .ds-page-size {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-800);
+}
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-page-size { margin-right: auto; }
+}
+body.admin-shell-sample .ds-page-size-label {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-page-size-select {
+  width: 100px;
+  flex-shrink: 0;
+}
+/* Trigger keeps `.ds-input` metrics + listbox `padding-right: 2.75rem` for chevron */
+body.admin-shell-sample .ds-table-search {
+  width: 100%;
+}
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-table-search {
+    width: 20rem; /* DS TOOLBAR_SEARCH_CLASS sm:w-80 */
+    flex-shrink: 0;
+  }
+}
+body.admin-shell-sample .ds-table-bleed {
+  margin: 0 -20px -20px;
+}
+
+body.admin-shell-sample .ds-table-wrap {
+  overflow-x: auto;
+  background: #fff;
+}
+body.admin-shell-sample .ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 22px;
+}
+body.admin-shell-sample .ds-table th {
+  text-align: left;
+  padding: 16px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-600);
+  background: var(--ink-200);
+  white-space: nowrap;
+}
+body.admin-shell-sample .ds-table th:first-child { padding-left: 24px; border-radius: var(--radius-control) 0 0 0; }
+body.admin-shell-sample .ds-table th:last-child { padding-right: 24px; border-radius: 0 var(--radius-control) 0 0; }
+body.admin-shell-sample .ds-table-th-check {
+  width: 48px;
+  padding-right: 0;
+}
+body.admin-shell-sample .ds-table-th-expand {
+  width: 48px;
+  padding-right: 0;
+}
+body.admin-shell-sample .ds-table-th-sr {
+  width: 56px;
+}
+body.admin-shell-sample .ds-table-th-actions {
+  text-align: right;
+}
+body.admin-shell-sample .ds-table-td-check,
+body.admin-shell-sample .ds-table-td-expand {
+  padding-right: 0;
+}
+body.admin-shell-sample .ds-table-td-sr {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-600);
+}
+body.admin-shell-sample .ds-table-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+body.admin-shell-sample .ds-table-sort:hover,
+body.admin-shell-sample .ds-table-sort:focus-visible {
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-table-sort.is-active {
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-sort-icon {
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+}
+body.admin-shell-sample .ds-table-sort:hover .ds-sort-icon,
+body.admin-shell-sample .ds-table-sort:focus-visible .ds-sort-icon {
+  opacity: 0.5;
+}
+body.admin-shell-sample .ds-table-sort.is-active .ds-sort-icon {
+  opacity: 1;
+}
+body.admin-shell-sample .ds-table-sort.is-desc .ds-sort-icon {
+  transform: rotate(180deg);
+}
+body.admin-shell-sample .ds-table-expand-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--ink-600);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, transform 0.2s;
+}
+body.admin-shell-sample .ds-table-expand-btn:hover {
+  background: rgb(145 158 171 / 0.08);
+}
+body.admin-shell-sample .ds-table-expand-btn.is-open {
+  background: rgb(145 158 171 / 0.08);
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-table-expand-btn.is-open i {
+  transform: rotate(90deg);
+}
+body.admin-shell-sample .ds-table-expand-btn i {
+  transition: transform 0.2s;
+  font-size: 14px;
+}
+body.admin-shell-sample .ds-table tbody tr.is-expanded {
+  border-bottom: none;
+}
+body.admin-shell-sample .ds-table tbody tr.is-expanded td {
+  background: var(--ink-100);
+}
+body.admin-shell-sample .ds-table-expand-row td {
+  padding-top: 4px;
+  padding-bottom: 24px;
+  background: var(--ink-100);
+}
+body.admin-shell-sample .ds-table-expand-panel {
+  border-radius: var(--radius-control);
+  border: 1px solid rgb(145 158 171 / 0.16);
+  background: #fff;
+  padding: 16px 20px;
+}
+body.admin-shell-sample .ds-table-expand-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-table-expand-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  body.admin-shell-sample .ds-table-expand-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+body.admin-shell-sample .ds-table-expand-grid dt {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-500);
+  margin: 0;
+}
+body.admin-shell-sample .ds-table-expand-grid dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-800);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.admin-shell-sample .ds-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--ink-300, #c4cdd5);
+  background: var(--ink-200);
+  color: var(--ink-700);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+body.admin-shell-sample .ds-cell-phone,
+body.admin-shell-sample .ds-cell-nowrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+body.admin-shell-sample .ds-skel-name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+body.admin-shell-sample .ds-skel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+body.admin-shell-sample .ds-table-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 16px;
+  text-align: center;
+}
+body.admin-shell-sample .ds-table-error-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: rgb(255 72 66 / 0.08);
+  color: var(--danger);
+}
+body.admin-shell-sample .ds-table-error-msg {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-table td {
+  padding: 16px 12px;
+  color: var(--ink-800);
+  vertical-align: middle;
+}
+body.admin-shell-sample .ds-table td:first-child { padding-left: 24px; }
+body.admin-shell-sample .ds-table td:last-child { padding-right: 24px; }
+body.admin-shell-sample .ds-table tbody tr {
+  border-bottom: 1px dashed var(--border);
+  transition: background-color 0.15s;
+}
+body.admin-shell-sample .ds-table tbody tr:last-child { border-bottom: none; }
+body.admin-shell-sample .ds-table tbody tr:hover td { background: rgb(145 158 171 / 0.08); }
+body.admin-shell-sample .ds-table tbody tr.is-selected td { background: var(--brand-soft); }
+body.admin-shell-sample .ds-table tbody tr.is-selected:hover td { background: rgb(var(--accent-600) / 0.12); }
+
+body.admin-shell-sample .ds-table-check {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid var(--ink-500);
+  accent-color: var(--brand-600);
+  cursor: pointer;
+}
+
+body.admin-shell-sample .ds-table-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+body.admin-shell-sample .ds-table-name-stack {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+body.admin-shell-sample .ds-cell-primary {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--ink-800);
+  white-space: nowrap;
+}
+body.admin-shell-sample .ds-cell-secondary {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.admin-shell-sample .ds-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+/* Icon buttons — Rainstream action tones, round halo on hover/focus */
+body.admin-shell-sample .ds-icon-btn {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  border-radius: 9999px;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.2s;
+  padding: 0;
+  font-family: inherit;
+}
+body.admin-shell-sample .ds-icon-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: background-color 0.2s;
+}
+body.admin-shell-sample .ds-icon-btn:disabled::before {
+  background: transparent !important;
+}
+body.admin-shell-sample .ds-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+body.admin-shell-sample .ds-icon-btn-md {
+  width: 36px;
+  height: 36px;
+}
+body.admin-shell-sample .ds-icon-btn-sm {
+  width: 32px;
+  height: 32px;
+}
+body.admin-shell-sample .ds-icon-glyph {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 20px;
+}
+body.admin-shell-sample .ds-icon-btn-sm .ds-icon-glyph {
+  font-size: 18px;
+}
+body.admin-shell-sample .ds-icon-btn-info {
+  color: var(--info);
+}
+body.admin-shell-sample .ds-icon-btn-info::before,
+body.admin-shell-sample .ds-icon-btn-success::before,
+body.admin-shell-sample .ds-icon-btn-accent::before,
+body.admin-shell-sample .ds-icon-btn-warning::before,
+body.admin-shell-sample .ds-icon-btn-danger::before,
+body.admin-shell-sample .ds-icon-btn-neutral::before {
+  background: transparent;
+}
+body.admin-shell-sample .ds-icon-btn-info:hover::before {
+  background: rgb(24 144 255 / 0.08);
+}
+body.admin-shell-sample .ds-icon-btn-info:focus-visible::before {
+  background: rgb(24 144 255 / 0.16);
+}
+body.admin-shell-sample .ds-icon-btn-success {
+  color: var(--success);
+}
+body.admin-shell-sample .ds-icon-btn-success:hover::before {
+  background: rgb(0 171 85 / 0.08);
+}
+body.admin-shell-sample .ds-icon-btn-success:focus-visible::before {
+  background: rgb(0 171 85 / 0.16);
+}
+body.admin-shell-sample .ds-icon-btn-accent {
+  color: var(--brand-ink);
+}
+body.admin-shell-sample .ds-icon-btn-accent:hover::before {
+  background: rgb(var(--accent-600) / 0.08);
+}
+body.admin-shell-sample .ds-icon-btn-accent:focus-visible::before {
+  background: rgb(var(--accent-600) / 0.16);
+}
+body.admin-shell-sample .ds-icon-btn-warning {
+  color: var(--warning);
+}
+body.admin-shell-sample .ds-icon-btn-warning:hover::before {
+  background: rgb(183 129 3 / 0.08);
+}
+body.admin-shell-sample .ds-icon-btn-warning:focus-visible::before {
+  background: rgb(183 129 3 / 0.16);
+}
+body.admin-shell-sample .ds-icon-btn-danger {
+  color: var(--danger);
+}
+body.admin-shell-sample .ds-icon-btn-danger:hover::before {
+  background: rgb(255 72 66 / 0.08);
+}
+body.admin-shell-sample .ds-icon-btn-danger:focus-visible::before {
+  background: rgb(255 72 66 / 0.16);
+}
+body.admin-shell-sample .ds-icon-btn-neutral {
+  color: var(--ink-600);
+}
+body.admin-shell-sample .ds-icon-btn-neutral:hover,
+body.admin-shell-sample .ds-icon-btn-neutral:focus-visible {
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-icon-btn-neutral:hover::before {
+  background: rgb(145 158 171 / 0.08);
+}
+body.admin-shell-sample .ds-icon-btn-neutral:focus-visible::before {
+  background: rgb(145 158 171 / 0.16);
+}
+body.admin-shell-sample .ds-action-menu-trigger[aria-expanded="true"] {
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-action-menu-trigger[aria-expanded="true"]::before {
+  background: rgb(145 158 171 / 0.16);
+}
+body.admin-shell-sample .ds-icon-btn:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgb(var(--accent-600) / 0.35);
+}
+
+body.admin-shell-sample .ds-icon-btn-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px;
+}
+body.admin-shell-sample .ds-icon-btn-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+body.admin-shell-sample .ds-icon-btn-label {
+  font-size: 11px;
+  color: var(--ink-500);
+}
+
+body.admin-shell-sample .ds-icon-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+}
+body.admin-shell-sample .ds-icon-gallery-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 7.5rem;
+  text-align: center;
+}
+body.admin-shell-sample .ds-icon-gallery-item > i {
+  font-size: 20px;
+  color: var(--ink-700);
+}
+body.admin-shell-sample .ds-icon-gallery-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-600);
+}
+body.admin-shell-sample .ds-icon-gallery-code {
+  font-size: 9px;
+  line-height: 1.3;
+  color: var(--ink-500);
+  word-break: break-all;
+}
+
+body.admin-shell-sample .ds-action-menu {
+  position: relative;
+  display: inline-flex;
+}
+body.admin-shell-sample .ds-action-menu-panel {
+  position: absolute;
+  z-index: 30;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 10rem;
+  padding: 4px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid rgb(223 227 232 / 0.5);
+  box-shadow: var(--shadow-dropdown);
+}
+body.admin-shell-sample .ds-action-menu-panel:not([hidden]) {
+  animation: ds-fade-in 0.15s ease-out;
+}
+@keyframes ds-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.admin-shell-sample .ds-action-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-800);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+body.admin-shell-sample .ds-action-menu-item:hover,
+body.admin-shell-sample .ds-action-menu-item:focus-visible {
+  background: rgb(145 158 171 / 0.08);
+  outline: none;
+}
+body.admin-shell-sample .ds-action-menu-item-danger {
+  color: var(--danger);
+}
+body.admin-shell-sample .ds-action-menu-icon {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  font-size: 16px;
+  background: none !important;
+  pointer-events: none;
+}
+body.admin-shell-sample .ds-action-menu-icon.ds-icon-btn-success { color: var(--success); }
+body.admin-shell-sample .ds-action-menu-icon.ds-icon-btn-warning { color: var(--warning); }
+body.admin-shell-sample .ds-action-menu-icon.ds-icon-btn-danger { color: var(--danger); }
+body.admin-shell-sample .ds-action-menu-icon.ds-icon-btn-neutral { color: var(--ink-600); }
+
+body.admin-shell-sample .ds-table-footer,
+body.admin-shell-sample .ds-pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-800);
+}
+@media (min-width: 768px) {
+  body.admin-shell-sample .ds-table-footer,
+  body.admin-shell-sample .ds-pagination-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  body.admin-shell-sample .ds-table-footer .ds-pagination-meta,
+  body.admin-shell-sample .ds-pagination-bar .ds-pagination-meta {
+    justify-self: start;
+  }
+  body.admin-shell-sample .ds-table-footer .ds-page-btns,
+  body.admin-shell-sample .ds-pagination-bar .ds-page-btns {
+    grid-column: 2;
+  }
+}
+body.admin-shell-sample .ds-pagination-meta {
+  font-size: 14px;
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-page-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+body.admin-shell-sample .ds-page-btn {
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 6px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--ink-800);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, color 0.15s;
+}
+body.admin-shell-sample .ds-page-btn:hover:not(:disabled):not(.is-active) {
+  background: rgb(145 158 171 / 0.08);
+}
+body.admin-shell-sample .ds-page-btn.is-active {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+body.admin-shell-sample .ds-page-btn.is-active:hover {
+  background: rgb(var(--accent-600) / 0.24);
+}
+body.admin-shell-sample .ds-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+body.admin-shell-sample .ds-page-ellipsis {
+  min-width: 2rem;
+  text-align: center;
+  color: var(--ink-800);
+  font-size: 14px;
+}
+
+body.admin-shell-sample .ds-skel {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--ink-200), var(--ink-100), var(--ink-200));
+  background-size: 200% 100%;
+  animation: ds-skel 1.2s ease infinite;
+}
+@keyframes ds-skel {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.ds-template-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.ds-template-card {
+  display: block;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ds-template-card:hover {
+  border-color: rgb(var(--accent-300));
+  box-shadow: var(--shadow-outline);
+}
+.ds-template-card strong { display: block; margin-bottom: 4px; color: var(--ink-800); }
+.ds-template-card span { font-size: 12px; color: var(--ink-600); }
+@media (max-width: 900px) {
+  .ds-template-grid { grid-template-columns: 1fr; }
+}
+
+.ds-list-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ds-list-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.ds-list-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-600);
+}
+
+/* ===== Navigation ===== */
+/* Tabs — Rainstream Tabs.tsx: gap-6/sm:gap-10, inset track shadow, min-h-12, brand underline */
+body.admin-shell-sample .ds-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 0 4px;
+  box-shadow: inset 0 -2px 0 0 rgb(145 158 171 / 0.08);
+}
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-tabs { gap: 40px; }
+}
+body.admin-shell-sample .ds-tab {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-600);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 200ms;
+}
+body.admin-shell-sample .ds-tab:hover { color: var(--ink-800); }
+body.admin-shell-sample .ds-tab.is-active { color: var(--ink-800); }
+body.admin-shell-sample .ds-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--brand-600);
+}
+body.admin-shell-sample .ds-tab-count {
+  display: inline-flex;
+  min-height: 32px;
+  min-width: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  white-space: nowrap;
+  background: rgb(145 158 171 / 0.16);
+  color: var(--ink-600);
+  box-sizing: border-box;
+}
+body.admin-shell-sample .ds-tab.is-active .ds-tab-count {
+  background: var(--brand-600);
+  color: var(--brand-contrast);
+}
+/* Segmented — DS styles.css: track gap-1 p-1 rounded-xl; md px-4 py-2 text-sm leading-6; sm px-3 py-1 text-xs */
+body.admin-shell-sample .ds-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--ink-200);
+}
+body.admin-shell-sample .ds-segmented-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-600);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  align-items: center;
+  transition: color 200ms, background-color 200ms;
+}
+body.admin-shell-sample .ds-segmented-btn:hover:not(.is-active) {
+  color: var(--ink-800);
+  background: rgba(255, 255, 255, 0.6);
+}
+body.admin-shell-sample .ds-segmented-md .ds-segmented-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 24px;
+}
+body.admin-shell-sample .ds-segmented-sm .ds-segmented-btn {
+  padding: 4px 12px;
+  font-size: 12px;
+  line-height: 16px;
+}
+body.admin-shell-sample .ds-segmented-btn.is-active {
+  background: #fff;
+  color: var(--ink-800);
+  box-shadow: var(--shadow-card);
+}
+body.admin-shell-sample .ds-segmented-btn.is-active:hover {
+  background: #fff;
+}
+body.admin-shell-sample .ds-seg-count {
+  margin-left: 4px;
+  color: var(--ink-500);
+  font-weight: 600;
+}
+body.admin-shell-sample .ds-nav-demo-grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 1024px) {
+  body.admin-shell-sample .ds-nav-demo-grid { grid-template-columns: 1fr 1fr; }
+}
+body.admin-shell-sample .ds-sidenav { max-width: 280px; }
+body.admin-shell-sample .ds-sidenav-group {
+  margin: 12px 0 4px;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-sidenav-group:first-child { margin-top: 0; }
+/* Rainstream SidebarItem idle/hover/active (kit Navigation demo) */
+body.admin-shell-sample .ds-sidenav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 10px 0 12px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink-600);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+body.admin-shell-sample .ds-sidenav-item:hover {
+  background: rgba(145, 158, 171, 0.08);
+  color: var(--ink-600);
+}
+body.admin-shell-sample .ds-sidenav-item.is-active {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+body.admin-shell-sample .ds-sidenav-item.is-active:hover {
+  background: rgb(var(--accent-600) / 0.16);
+  color: var(--brand-ink);
+}
+body.admin-shell-sample .ds-sidenav-item .sample-nav-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: inherit;
+}
+body.admin-shell-sample .ds-page-back .sample-nav-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+body.admin-shell-sample .ds-page-header-demo {
+  border: 1px dashed var(--ink-300);
+  border-radius: var(--radius-control);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+body.admin-shell-sample .ds-page-header { margin: 0; }
+body.admin-shell-sample .ds-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-500);
+  margin-bottom: 6px;
+}
+body.admin-shell-sample .ds-breadcrumb a { color: var(--brand-600); text-decoration: none; }
+body.admin-shell-sample .ds-page-header-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-page-header-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-600);
+}
+body.admin-shell-sample .ds-page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-600);
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+/* ===== Data display extras ===== */
+body.admin-shell-sample .ds-display-grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 1024px) {
+  body.admin-shell-sample .ds-display-grid { grid-template-columns: 1fr 1fr; }
+}
+body.admin-shell-sample .ds-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+body.admin-shell-sample .ds-avatar-size-label {
+  width: 32px;
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-avatar-row-inner { display: flex; gap: 8px; flex-wrap: wrap; }
+body.admin-shell-sample .ds-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+  background: var(--brand-soft-strong);
+  color: var(--brand-ink);
+  flex-shrink: 0;
+}
+body.admin-shell-sample .ds-avatar-sm { width: 28px; height: 28px; font-size: 11px; }
+body.admin-shell-sample .ds-avatar-md { width: 36px; height: 36px; font-size: 12px; }
+body.admin-shell-sample .ds-skeleton-demo { display: flex; flex-direction: column; gap: 12px; }
+body.admin-shell-sample .ds-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+body.admin-shell-sample .ds-skeleton-label {
+  width: 56px;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-skeleton-body { flex: 1; min-width: 0; }
+body.admin-shell-sample .ds-skel-text { height: 14px; margin-bottom: 8px; }
+body.admin-shell-sample .ds-skel-text-short { width: 65%; margin-bottom: 0; }
+body.admin-shell-sample .ds-skel-row { height: 40px; border-radius: var(--radius-control); }
+body.admin-shell-sample .ds-skel-card { height: 72px; border-radius: var(--radius-card); }
+body.admin-shell-sample .ds-skel-avatar { width: 36px; height: 36px; border-radius: 50%; }
+body.admin-shell-sample .ds-skel-chip { width: 88px; height: 24px; border-radius: 999px; }
+
+/* ===== Filters (FilterBar + Applied Filters) ===== */
+body.admin-shell-sample .ds-filter-bar-rich {
+  display: block;
+  margin-bottom: 16px;
+  padding: 20px;
+}
+body.admin-shell-sample .ds-filter-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-top: 4px;
+}
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-filter-fields {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+}
+body.admin-shell-sample .ds-filter-bar-rich .ds-field {
+  margin: 0;
+  min-width: 0;
+}
+body.admin-shell-sample .ds-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+body.admin-shell-sample .ds-search-input {
+  position: relative;
+  display: block;
+}
+body.admin-shell-sample .ds-search-input-icon {
+  position: absolute;
+  left: 14px; /* DS left-3.5 */
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px; /* Lucide Search size={20} */
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-500);
+  pointer-events: none;
+}
+body.admin-shell-sample .ds-search-input-control {
+  padding-left: 44px;
+}
+body.admin-shell-sample .ds-applied-filters .kit-card-title {
+  margin-bottom: 2px;
+}
+body.admin-shell-sample .ds-applied-filters .kit-card-sub {
+  margin-bottom: 12px;
+}
+body.admin-shell-sample .ds-applied-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body.admin-shell-sample .ds-applied-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--accent-200));
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+body.admin-shell-sample .ds-applied-pill strong {
+  font-weight: 700;
+}
+body.admin-shell-sample .ds-applied-empty {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-500);
+}
+
+/* ===== Feedback grid / toasts ===== */
+body.admin-shell-sample .ds-feedback-grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 1024px) {
+  body.admin-shell-sample .ds-feedback-grid { grid-template-columns: 1fr 1fr; }
+}
+body.admin-shell-sample .ds-btn-row-wrap { flex-wrap: wrap; }
+/* Toasts — Rainstream Toaster (white 8px card, dropdown shadow, 14px). */
+body.admin-shell-sample .ds-toast-host {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: auto;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: min(420px, calc(100vw - 32px));
+  width: max-content;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  body.admin-shell-sample .ds-toast-host {
+    left: 16px;
+    right: 16px;
+    align-items: center;
+    max-width: none;
+    width: auto;
+  }
+}
+body.admin-shell-sample .ds-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff;
+  border: none;
+  box-shadow: var(--shadow-dropdown);
+  color: var(--ink-800);
+  font-size: 14px;
+  line-height: 22px;
+  max-width: 420px;
+  width: max-content;
+  animation: ds-toast-in 0.2s ease;
+}
+@keyframes ds-toast-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body.admin-shell-sample .ds-toast-icon {
+  flex-shrink: 0;
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+body.admin-shell-sample .ds-toast-success .ds-toast-icon { color: var(--success); }
+body.admin-shell-sample .ds-toast-error .ds-toast-icon { color: var(--danger); }
+body.admin-shell-sample .ds-toast-info .ds-toast-icon { color: var(--info); }
+body.admin-shell-sample .ds-toast-warning .ds-toast-icon { color: var(--warning); }
+body.admin-shell-sample .ds-toast-loading .ds-toast-icon {
+  color: var(--brand-600);
+  animation: ds-spin 0.8s linear infinite;
+}
+body.admin-shell-sample .ds-toast-msg {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+body.admin-shell-sample .ds-toast-action {
+  flex-shrink: 0;
+  margin-left: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--brand-ink);
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 22px;
+  padding: 4px 8px;
+}
+body.admin-shell-sample .ds-toast-action:hover {
+  background: rgb(var(--accent-600) / 0.08);
+}
+body.admin-shell-sample .ds-toast-action:focus-visible {
+  outline: none;
+  background: rgb(var(--accent-600) / 0.16);
+}
+
+/* ===== Assembled pages ===== */
+body.admin-shell-sample .kit-assembled {
+  margin-bottom: 20px;
+  scroll-margin-top: 96px;
+}
+body.admin-shell-sample .kit-assembled-label {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .kit-assembled-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--ink-600);
+  max-width: 48rem;
+}
+body.admin-shell-sample .ds-assembled-grid {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-assembled-grid { grid-template-columns: 1fr 1fr; }
+}
+body.admin-shell-sample .ds-assembled-card {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s;
+}
+body.admin-shell-sample .ds-assembled-card:hover {
+  border-color: rgb(var(--accent-300));
+}
+body.admin-shell-sample .ds-assembled-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  display: grid;
+  place-items: center;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  flex-shrink: 0;
+}
+body.admin-shell-sample .ds-assembled-body strong {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-800);
+  margin-bottom: 4px;
+}
+body.admin-shell-sample .ds-assembled-body span:last-child {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-600);
+}
+body.admin-shell-sample .ds-assembled-arrow { font-size: 12px; color: var(--ink-500); }
+
+/* ===== Responsive ===== */
+body.admin-shell-sample .ds-bp-list { display: flex; flex-direction: column; gap: 8px; }
+body.admin-shell-sample .ds-bp-line {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-800);
+  display: none;
+}
+body.admin-shell-sample .ds-bp-base { display: block; }
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-bp-base { display: none; }
+  body.admin-shell-sample .ds-bp-sm { display: block; }
+}
+@media (min-width: 768px) {
+  body.admin-shell-sample .ds-bp-sm { display: none; }
+  body.admin-shell-sample .ds-bp-md { display: block; }
+}
+@media (min-width: 1024px) {
+  body.admin-shell-sample .ds-bp-md { display: none; }
+  body.admin-shell-sample .ds-bp-lg { display: block; }
+}
+@media (min-width: 1280px) {
+  body.admin-shell-sample .ds-bp-lg { display: none; }
+  body.admin-shell-sample .ds-bp-xl { display: block; }
+}
+body.admin-shell-sample .ds-responsive-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-responsive-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  body.admin-shell-sample .ds-responsive-grid { grid-template-columns: repeat(4, 1fr); }
+}
+body.admin-shell-sample .ds-responsive-grid-cell {
+  padding: 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--ink-100);
+  text-align: center;
+}
+body.admin-shell-sample .ds-responsive-grid-num {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink-800);
+}
+body.admin-shell-sample .ds-responsive-grid-detail {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-500);
+}
+body.admin-shell-sample .ds-form-page-frame {
+  border: 2px dashed var(--ink-300);
+  background: var(--ink-100);
+  box-shadow: none;
+}
+body.admin-shell-sample .ds-form-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+body.admin-shell-sample .ds-form-page-header-text {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+body.admin-shell-sample .ds-form-page-header .ds-page-header-title {
+  font-size: 22px;
+}
+body.admin-shell-sample .ds-form-page-card {
+  background: #fff;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+}
+body.admin-shell-sample .ds-form-page-card .ds-form-grid {
+  gap: 24px;
+  padding-top: 0;
+}
+body.admin-shell-sample .ds-form-page-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 24px;
+}
+@media (min-width: 640px) {
+  body.admin-shell-sample .ds-form-page-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  body.admin-shell-sample .ds-form-page-actions .ds-btn-lg {
+    min-width: 120px;
+  }
+  body.admin-shell-sample .ds-form-page-actions .ds-btn-primary.ds-btn-lg {
+    min-width: 120px;
+  }
+}
+body.admin-shell-sample .ds-form-grid--template {
+  margin-bottom: 0;
+}
+body.admin-shell-sample #tpl-form .ds-form-page-actions {
+  margin-top: 24px;
+}
+body.admin-shell-sample .ds-form-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.admin-shell-sample .ds-form-group-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+body.admin-shell-sample .ds-form-radio-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-left: -8px;
+}
+body.admin-shell-sample .ds-form-page-card .ds-check-row {
+  align-self: center;
+}

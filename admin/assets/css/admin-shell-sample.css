@@ -1,0 +1,476 @@
+/**
+ * Sample-only DS theme polish (indigo).
+ * Linked ONLY from shell-dashboard-sample.blade.php.
+ * Live admin must NOT load this file.
+ */
+
+body.admin-shell-sample {
+    --brand: #4f46e5;
+    --brand-600: #4f46e5;
+    --brand-700: #4338ca;
+    --brand-soft: rgba(79, 70, 229, 0.08);
+    --brand-soft-strong: rgba(79, 70, 229, 0.16);
+    --brand-glow: 0 8px 16px 0 rgba(79, 70, 229, 0.24);
+    --ink-800: #212b36;
+    --ink-700: #454f5b;
+    --ink-600: #637381;
+    --ink-500: #919eab;
+    --ink-300: #dfe3e8;
+    --ink-200: #f4f6f8;
+    --ink-100: #f9fafb;
+    --success: #00ab55;
+    --success-dark: #007b55;
+    --warning: #b78103;
+    --danger: #ff4842;
+    --info: #1890ff;
+    --surface: #f4f6f8;
+    --background: #ffffff;
+    --foreground: #212b36;
+    --muted-foreground: #637381;
+    --border: rgba(145, 158, 171, 0.24);
+    --radius-control: 8px;
+    --radius-card: 16px;
+    --shadow-card: 0 0 2px 0 rgba(145, 158, 171, 0.2), 0 12px 24px -4px rgba(145, 158, 171, 0.12);
+    --shadow-outline: 0 3px 8px 0 rgba(145, 158, 171, 0.16);
+    --font-primary: "Public Sans", Inter, system-ui, sans-serif;
+
+    font-family: var(--font-primary);
+    background: var(--surface);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+}
+
+body.admin-shell-sample .admin-shell {
+    background: var(--surface);
+    color: var(--ink-800);
+}
+
+/* ===== Sidebar (Rainstream SidebarItem / AppShell) ===== */
+body.admin-shell-sample .admin-shell-sidebar {
+    background: #fff;
+    border-right: 1px dashed var(--ink-300, #dfe3e8);
+}
+
+body.admin-shell-sample .admin-shell-brand-name {
+    color: var(--ink-800);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+body.admin-shell-sample .admin-shell-brand-badge {
+    background: var(--brand-soft);
+    color: var(--brand-600);
+}
+
+body.admin-shell-sample .admin-shell-collapse-btn {
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-600);
+    font-size: 14px;
+}
+
+body.admin-shell-sample .admin-shell-collapse-btn:hover {
+    background: rgba(145, 158, 171, 0.08);
+    color: var(--ink-800);
+}
+
+body.admin-shell-sample .admin-shell-nav-item {
+    color: var(--ink-600); /* text-ink-600 — softer than live ink-700 */
+    font-weight: 400;
+    line-height: 22px;
+    border-radius: var(--radius-control, 8px);
+    gap: 16px;
+    padding: 0 10px 0 12px;
+    min-height: 48px;
+}
+
+body.admin-shell-sample .admin-shell-nav-item i {
+    font-size: 18px;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    opacity: 1;
+    font-weight: 400;
+    color: inherit;
+}
+
+body.admin-shell-sample .admin-shell-nav-item:hover {
+    background: rgba(145, 158, 171, 0.08); /* ink-500 / 0.08 */
+    color: var(--ink-600);
+}
+
+body.admin-shell-sample .admin-shell-nav-item.active {
+    background: var(--brand-soft);
+    color: var(--brand-ink, var(--brand-600));
+    font-weight: 600;
+}
+
+body.admin-shell-sample .admin-shell-nav-item.active:hover {
+    background: rgba(79, 70, 229, 0.16);
+    color: var(--brand-ink, var(--brand-600));
+}
+
+body.admin-shell-sample .admin-shell-nav-item.active i {
+    color: inherit;
+    opacity: 1;
+}
+
+body.admin-shell-sample .admin-shell-nav-divider {
+    border-top: 1px dashed var(--ink-300, #dfe3e8);
+}
+
+body.admin-shell-sample .admin-shell-sidebar-footer {
+    border-top: 1px dashed var(--ink-300, #dfe3e8);
+}
+
+/* ===== Topbar ===== */
+body.admin-shell-sample .admin-shell-topbar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(145, 158, 171, 0.16);
+}
+
+body.admin-shell-sample .admin-shell-topbar-title {
+    color: var(--ink-800);
+    font-weight: 700;
+}
+
+body.admin-shell-sample .admin-shell-topbar-subtitle {
+    color: var(--ink-600);
+    font-size: 13px;
+}
+
+body.admin-shell-sample .admin-shell-topbar-actions .btn-logout,
+body.admin-shell-sample .admin-shell-menu-btn {
+    border: 1px solid rgba(145, 158, 171, 0.32);
+    background: #fff;
+    color: var(--ink-800);
+    border-radius: var(--radius-control);
+    box-shadow: none;
+}
+
+body.admin-shell-sample .admin-shell-topbar-actions .btn-logout:hover,
+body.admin-shell-sample .admin-shell-menu-btn:hover {
+    background: rgba(145, 158, 171, 0.08);
+    border-color: var(--ink-800);
+}
+
+/* ===== Banner ===== */
+body.admin-shell-sample .admin-shell-sample-banner {
+    background: var(--brand-soft);
+    border: 1px solid rgba(79, 70, 229, 0.22);
+    color: var(--ink-800);
+    border-radius: 10px;
+}
+
+/* ===== Buttons ===== */
+body.admin-shell-sample .btn-add,
+body.admin-shell-sample .btn-modal-submit,
+body.admin-shell-sample .btn-submit {
+    background: var(--brand-600) !important;
+    color: #fff !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--radius-control) !important;
+    min-height: 48px;
+    padding: 12px 22px !important;
+    font-size: 15px !important;
+    line-height: 22px;
+    font-weight: 700 !important;
+    box-shadow: var(--brand-glow) !important;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s !important;
+}
+
+body.admin-shell-sample .btn-add:hover,
+body.admin-shell-sample .btn-modal-submit:hover,
+body.admin-shell-sample .btn-submit:hover {
+    background: var(--brand-700) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+body.admin-shell-sample .btn-add:active,
+body.admin-shell-sample .btn-secondary-outline:active {
+    transform: scale(0.98) !important;
+}
+
+body.admin-shell-sample .btn-secondary-outline {
+    background: #fff !important;
+    color: var(--ink-800) !important;
+    border: 1px solid rgba(145, 158, 171, 0.32) !important;
+    border-radius: var(--radius-control) !important;
+    min-height: 48px;
+    padding: 12px 22px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    box-shadow: var(--shadow-outline) !important;
+}
+
+body.admin-shell-sample .btn-secondary-outline:hover {
+    border-color: var(--ink-800) !important;
+    background: rgba(145, 158, 171, 0.05) !important;
+    box-shadow: none !important;
+}
+
+/* ===== Dashboard layout polish ===== */
+body.admin-shell-sample .admin-shell-dash .dash-page-header h1 {
+    color: var(--ink-800);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-page-header p {
+    color: var(--ink-600);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-card,
+body.admin-shell-sample .admin-shell-dash .dash-card {
+    background: #fff;
+    border: 1px solid rgba(145, 158, 171, 0.16);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-card .label {
+    color: var(--ink-600);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-card .value {
+    color: var(--ink-800);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-card .hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-600);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-card .hint.up {
+    color: var(--success);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-card .hint.warn {
+    color: var(--warning);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-icon.tone-navy,
+body.admin-shell-sample .admin-shell-dash .dash-kpi-icon.tone-brand {
+    background: var(--brand-soft);
+    color: var(--brand-600);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-icon.tone-success {
+    background: rgba(0, 171, 85, 0.12);
+    color: var(--success-dark);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-icon.tone-info {
+    background: rgba(24, 144, 255, 0.12);
+    color: var(--info);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-kpi-icon.tone-warning {
+    background: rgba(183, 129, 3, 0.14);
+    color: var(--warning);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-card h3,
+body.admin-shell-sample .admin-shell-dash .dash-section-head h3 {
+    color: var(--ink-800);
+    font-weight: 700;
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-link {
+    color: var(--brand-600);
+    font-weight: 700;
+}
+
+/* ===== Chips / labels (badge LG) ===== */
+body.admin-shell-sample .dash-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    min-width: 32px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    background: rgba(145, 158, 171, 0.16);
+    color: var(--ink-700);
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+body.admin-shell-sample .dash-chip.tone-new {
+    background: rgba(24, 144, 255, 0.12);
+    color: var(--info);
+}
+
+body.admin-shell-sample .dash-chip.tone-active {
+    background: rgba(183, 129, 3, 0.14);
+    color: var(--warning);
+}
+
+body.admin-shell-sample .dash-chip.tone-closed {
+    background: rgba(0, 171, 85, 0.12);
+    color: var(--success-dark);
+}
+
+body.admin-shell-sample .dash-chip.tone-source {
+    background: var(--brand-soft);
+    color: var(--brand-600);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-person-avatar {
+    background: var(--brand-soft);
+    color: var(--brand-600);
+}
+
+/* ===== Table ===== */
+body.admin-shell-sample .admin-shell-dash .dash-table th {
+    color: var(--ink-600);
+    font-size: 12px;
+    font-weight: 700;
+    background: transparent;
+    border-bottom: 1px solid rgba(145, 158, 171, 0.2);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-table td {
+    color: var(--ink-800);
+    border-bottom: 1px dashed rgba(145, 158, 171, 0.24);
+}
+
+body.admin-shell-sample .admin-shell-dash .dash-table tbody tr:hover {
+    background: rgba(145, 158, 171, 0.08);
+}
+
+/* ===== SVG charts ===== */
+body.admin-shell-sample .sample-chart-area {
+    width: 100%;
+    height: 200px;
+    display: block;
+}
+
+body.admin-shell-sample .sample-chart-area .grid-line {
+    stroke: var(--ink-200);
+    stroke-dasharray: 3 3;
+}
+
+body.admin-shell-sample .sample-chart-area .axis-label {
+    fill: var(--ink-500);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-primary);
+}
+
+body.admin-shell-sample .sample-chart-area .area-fill {
+    fill: url(#sampleBrandFill);
+}
+
+body.admin-shell-sample .sample-chart-area .area-line {
+    fill: none;
+    stroke: var(--brand-600);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body.admin-shell-sample .sample-chart-area .area-dot {
+    fill: #fff;
+    stroke: var(--brand-600);
+    stroke-width: 2;
+}
+
+body.admin-shell-sample .sample-donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+body.admin-shell-sample .sample-donut {
+    width: 148px;
+    height: 148px;
+    flex-shrink: 0;
+}
+
+body.admin-shell-sample .sample-donut-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 140px;
+}
+
+body.admin-shell-sample .sample-donut-legend li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-800);
+}
+
+body.admin-shell-sample .sample-donut-legend .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+body.admin-shell-sample .sample-donut-legend .left {
+    display: inline-flex;
+    align-items: center;
+    color: var(--ink-700);
+}
+
+body.admin-shell-sample .sample-donut-legend .count {
+    color: var(--ink-800);
+    font-weight: 700;
+}
+
+body.admin-shell-sample .sample-chart-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+body.admin-shell-sample .sample-chart-card-head h3 {
+    margin: 0;
+}
+
+body.admin-shell-sample .sample-chart-card-head .chart-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--brand-soft);
+    color: var(--brand-600);
+    font-size: 13px;
+}
+
+body.admin-shell-sample .dash-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}

@@ -1,0 +1,2231 @@
+/* ============================================================
+   Client / Member Design System — light indigo kit (admin parity)
+   Scope: body.member-portal (dashboard SPA) + body.auth-page
+   (login / set-password). Do not load on body.admin-app.
+   North star: live admin light indigo shell (#4F46E5).
+   ============================================================ */
+
+body.member-portal {
+    /* Admin-ds token parity — light chrome + fixed indigo brand */
+    --success: #00ab55;
+    --success-dark: #007b55;
+    --warning: #b78103;
+    --danger: #ff4842;
+    --danger-dark: #b72136;
+    --info: #1890ff;
+    --ink-100: #f9fafb;
+    --ink-200: #f4f6f8;
+    --ink-300: #dfe3e8;
+    --ink-400: #c4cdd5;
+    --ink-500: #919eab;
+    --ink-600: #637381;
+    --ink-700: #454f5b;
+    --ink-800: #212b36;
+    --surface: #f4f6f8;
+    --background: #ffffff;
+    --foreground: #212b36;
+    --muted-foreground: #637381;
+    --border: rgba(145, 158, 171, 0.24);
+    --radius-control: 8px;
+    --radius-card: 16px;
+
+    --brand: #4F46E5;
+    --brand-600: #4F46E5;
+    --brand-700: #4338CA;
+    --brand-500: #6366F1;
+    --brand-400: #818CF8;
+    --brand-300: #A5B4FC;
+    --brand-200: #C7D2FE;
+    --brand-100: #E0E7FF;
+    --brand-50: #EEF2FF;
+    --brand-ink: #4F46E5;
+    --brand-contrast: #fff;
+    --brand-soft: rgb(79 70 229 / 0.08);
+    --brand-soft-strong: rgb(79 70 229 / 0.16);
+    --brand-glow: 0 8px 16px 0 rgb(79 70 229 / 0.24);
+
+    /* Legacy navy/gold aliases → indigo (keep selectors; kill old brand) */
+    --navy: var(--brand-600);
+    --navy-2: var(--brand-700);
+    --gold: var(--brand-600);
+    --gold-dark: var(--brand-700);
+    --gold-light: var(--brand-soft);
+    --gold-accent: var(--brand-500);
+
+    --member-radius: 12px;
+    --member-radius-sm: 8px;
+    --member-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --member-shadow-md: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --member-navy-glow: var(--brand-glow);
+    --member-gold-glow: var(--brand-glow);
+    --shadow-btn-primary: var(--brand-glow);
+    --bg: var(--surface);
+    --fg: var(--foreground);
+    --r: var(--member-radius);
+    --shadow: var(--member-shadow);
+
+    --font-primary: "Public Sans", Inter, system-ui, sans-serif;
+    --form-input-h: 56px;
+    --form-btn-h: 48px;
+    --form-btn-fs: 15px;
+    --form-btn-px: 24px;
+    --form-radius: 8px;
+    --radius-sm: 8px;
+    --ds-control-bd: rgba(145, 158, 171, 0.32);
+    --ds-control-bd-hover: var(--ink-800);
+    --ds-control-bd-focus: var(--brand-600);
+    --ds-control-focus-halo: 0 0 0 1px var(--brand-600);
+
+    font-family: var(--font-primary);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: light;
+    background: var(--surface);
+    color: var(--foreground);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+/* Belt: lock member portal to light indigo kit (admin parity) */
+html[data-theme="dark"] body.member-portal,
+body.member-portal[data-theme="dark"] {
+    --surface: #f4f6f8;
+    --background: #ffffff;
+    --foreground: #212b36;
+    --muted-foreground: #637381;
+    --border: rgba(145, 158, 171, 0.24);
+    --ink-100: #f9fafb;
+    --ink-200: #f4f6f8;
+    --ink-300: #dfe3e8;
+    --ink-400: #c4cdd5;
+    --ink-500: #919eab;
+    --ink-600: #637381;
+    --ink-700: #454f5b;
+    --ink-800: #212b36;
+    --brand: #4F46E5;
+    --brand-600: #4F46E5;
+    --brand-700: #4338CA;
+    --brand-500: #6366F1;
+    --brand-ink: #4F46E5;
+    --brand-contrast: #fff;
+    --brand-soft: rgb(79 70 229 / 0.08);
+    --navy: var(--brand-600);
+    --navy-2: var(--brand-700);
+    --gold: var(--brand-600);
+    --gold-dark: var(--brand-700);
+    --gold-light: var(--brand-soft);
+    --gold-accent: var(--brand-500);
+    --member-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow: var(--member-shadow);
+    color-scheme: light;
+    background: var(--surface);
+    color: var(--foreground);
+}
+
+/* Hide dark toggle — light kit only */
+body.member-portal #themeToggleBtn {
+    display: none !important;
+}
+
+/* Shell chrome: topbar chip + clock (admin-shell topbar actions) */
+body.member-portal:has(.admin-shell) {
+    display: block;
+}
+
+body.member-portal .admin-shell {
+    flex: 1;
+    min-height: 100vh;
+}
+
+body.member-portal .admin-shell-topbar-clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-600);
+    white-space: nowrap;
+}
+
+body.member-portal .admin-shell-user-chip.header-user-chip {
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--ink-800);
+    height: 40px;
+    padding: 0 12px 0 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+body.member-portal .admin-shell-user-chip.header-user-chip:hover {
+    border-color: var(--ink-300);
+    color: var(--brand-ink);
+    background: var(--brand-soft);
+}
+
+body.member-portal .header-user-chip-avatar {
+    background: var(--brand-600);
+    color: var(--brand-contrast);
+}
+
+body.member-portal .admin-shell-footer-user-chip {
+    margin-bottom: 4px;
+}
+
+body.member-portal .admin-shell-footer-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--brand-600);
+    color: var(--brand-contrast);
+    flex-shrink: 0;
+}
+
+body.member-portal .member-dash-kpi-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+body.member-portal .col-actions,
+body.member-portal .ds-col-actions {
+    width: 70px;
+    text-align: center;
+}
+
+body.member-portal td.col-actions,
+body.member-portal td.ds-col-actions {
+    text-align: center;
+}
+
+/* ----- Impersonation + alerts ----- */
+body.member-portal .impersonate-banner {
+    background: #7c3aed;
+    color: #fff;
+    padding: 10px 28px;
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+body.member-portal .impersonate-banner.show {
+    display: flex;
+}
+
+body.member-portal .impersonate-banner a {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+body.member-portal .alert-banner {
+    padding: 12px 16px;
+    border-radius: var(--member-radius-sm);
+    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+}
+
+body.member-portal .alert-banner.show {
+    display: flex;
+}
+
+body.member-portal .alert-banner.success {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: #a7f3d0;
+}
+
+body.member-portal .alert-banner.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+body.member-portal .alert-banner.warning {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    border-left: 3px solid #f59e0b;
+}
+
+body.member-portal[data-theme="dark"] .alert-banner.success,
+[data-theme="dark"] body.member-portal .alert-banner.success {
+    background: rgba(34, 197, 94, 0.12);
+    color: #86efac;
+    border-color: rgba(34, 197, 94, 0.35);
+}
+
+body.member-portal[data-theme="dark"] .alert-banner.error,
+[data-theme="dark"] body.member-portal .alert-banner.error {
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+body.member-portal[data-theme="dark"] .alert-banner.warning,
+[data-theme="dark"] body.member-portal .alert-banner.warning {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--brand-400);
+    border-color: rgba(245, 158, 11, 0.35);
+    border-left-color: #f59e0b;
+}
+
+/* ----- Parent company strip (Design Kit light chrome) ----- */
+body.member-portal .parent-company-card {
+    display: none;
+    background: var(--background);
+    border: 1.5px solid var(--gold);
+    border-left: 3px solid var(--gold);
+    border-radius: var(--member-radius);
+    padding: 18px 24px;
+    margin-bottom: 28px;
+    box-shadow: var(--member-shadow);
+}
+
+body.member-portal .parent-company-card.is-visible {
+    display: block;
+}
+
+body.member-portal .parent-company-card__label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.member-portal .parent-company-card__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+}
+
+body.member-portal .parent-company-card__meta {
+    font-size: 12px;
+    color: var(--muted-foreground);
+}
+
+body.member-portal .parent-company-card__value {
+    font-size: 15px;
+    color: var(--foreground);
+    display: block;
+}
+
+body.member-portal .parent-company-card__value--sm {
+    font-size: 14px;
+}
+
+/* ----- Info / stat cards (single Design Kit meta shell) ----- */
+body.member-portal .info-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    margin-bottom: 24px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--member-radius);
+    box-shadow: var(--member-shadow);
+    overflow: hidden;
+}
+
+body.member-portal .info-card {
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    padding: 18px 20px;
+    box-shadow: none;
+    min-width: 0;
+    transition: background 0.15s;
+}
+
+body.member-portal .info-card:last-child {
+    border-right: none;
+}
+
+body.member-portal .info-card:hover {
+    transform: none;
+    box-shadow: none;
+    background: color-mix(in srgb, var(--gold) 5%, var(--background));
+}
+
+body.member-portal .info-card .ic-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-foreground);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.member-portal .info-card .ic-label i {
+    color: var(--gold);
+}
+
+body.member-portal .info-card .ic-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Color modifiers (.gold, .blue, …) may remain in markup — no visual difference in member kit */
+body.member-portal .info-card.gold,
+body.member-portal .info-card.blue,
+body.member-portal .info-card.green,
+body.member-portal .info-card.teal,
+body.member-portal .info-card.slate,
+body.member-portal .info-card.purple {
+    border-top: none;
+    border-right: 1px solid var(--border);
+}
+
+body.member-portal[data-theme="dark"] .info-row,
+[data-theme="dark"] body.member-portal .info-row {
+    background: var(--background);
+    border-color: var(--border);
+}
+
+body.member-portal[data-theme="dark"] .info-card,
+[data-theme="dark"] body.member-portal .info-card {
+    border-right-color: var(--border);
+}
+
+body.member-portal[data-theme="dark"] .info-card .ic-value,
+[data-theme="dark"] body.member-portal .info-card .ic-value {
+    color: var(--foreground);
+}
+
+body.member-portal[data-theme="dark"] .info-card:hover,
+[data-theme="dark"] body.member-portal .info-card:hover {
+    background: rgb(79 70 229 / 0.08);
+}
+
+body.member-portal[data-theme="dark"] .complimentary-summary__title,
+[data-theme="dark"] body.member-portal .complimentary-summary__title {
+    color: var(--foreground);
+}
+
+body.member-portal .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+body.member-portal .section-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--foreground);
+}
+
+/* !important: beat admin-ds .admin-form-page.ds-inline-form-page display:block on #tab-profile */
+body.member-portal .portal-tab-panel {
+    display: none !important;
+}
+
+body.member-portal .portal-tab-panel.is-active {
+    display: block !important;
+}
+
+/* ----- Profile (kit form card + section titles) ----- */
+body.member-portal #tab-profile.ds-form-page .booking-form-card.profile-card {
+    margin-bottom: 0;
+}
+
+body.member-portal #tab-profile .ds-form-section {
+    margin-bottom: 32px;
+}
+
+body.member-portal #tab-profile .ds-form-section.ds-form-section-last {
+    margin-bottom: 0;
+}
+
+body.member-portal #tab-profile .profile-docs-hint {
+    margin: 0 0 12px;
+}
+
+body.member-portal :is(.member-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) .ds-field-span-2 {
+    grid-column: span 2;
+}
+
+@media (max-width: 1100px) {
+    body.member-portal :is(.member-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) .ds-field-span-2 {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    body.member-portal :is(.member-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) .ds-field-span-2 {
+        grid-column: 1 / -1;
+    }
+}
+
+body.member-portal .profile-docs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+body.member-portal .profile-docs-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--member-radius-sm);
+    background: var(--surface);
+    font-size: 13px;
+}
+
+body.member-portal .profile-docs-list a {
+    color: var(--gold);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.member-portal .profile-docs-list a:hover {
+    text-decoration: underline;
+}
+
+body.member-portal .profile-form-error {
+    display: none;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border-radius: var(--member-radius-sm);
+    font-size: 13px;
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+body.member-portal .profile-form-error.is-visible {
+    display: block;
+}
+
+body.member-portal[data-theme="dark"] .profile-form-error,
+[data-theme="dark"] body.member-portal .profile-form-error {
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+/* Kit actions chrome comes from .booking-form-actions / .ds-form-page-actions */
+body.member-portal .profile-form-actions {
+    margin-top: 24px;
+}
+
+body.member-portal .profile-docs-hint {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    margin: 0 0 12px;
+}
+
+body.member-portal .profile-docs-empty {
+    justify-content: center;
+    color: var(--muted-foreground);
+}
+
+body.member-portal .team-members-section {
+    display: none;
+    margin-bottom: 32px;
+}
+
+body.member-portal .complimentary-summary-section {
+    margin-bottom: 32px;
+}
+
+body.member-portal .complimentary-summary-row {
+    gap: 20px;
+}
+
+body.member-portal .complimentary-summary {
+    background: var(--background);
+    border-radius: var(--member-radius);
+    box-shadow: var(--member-shadow);
+    padding: 20px 22px;
+    gap: 16px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+}
+
+body.member-portal .complimentary-summary__title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+body.member-portal .complimentary-summary__title i {
+    color: var(--gold);
+}
+
+body.member-portal .complimentary-summary__remaining {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+}
+
+body.member-portal[data-theme="dark"] .complimentary-summary,
+[data-theme="dark"] body.member-portal .complimentary-summary {
+    background: var(--background);
+    border-color: var(--border);
+    border-left-color: var(--gold);
+    box-shadow: var(--member-shadow);
+}
+
+body.member-portal[data-theme="dark"] .complimentary-summary__remaining,
+[data-theme="dark"] body.member-portal .complimentary-summary__remaining {
+    color: var(--foreground);
+}
+
+body.member-portal .team-members-section.is-visible {
+    display: block;
+}
+
+body.member-portal .muted-text {
+    color: var(--muted-foreground);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+/* ----- Buttons (kit .ds-btn* indigo primary + outline CTAs) ----- */
+body.member-portal .ds-btn,
+body.member-portal .ds-btn-lg,
+body.member-portal .ds-btn-primary,
+body.member-portal .btn-add,
+body.member-portal .btn-modal-submit {
+    height: auto;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid transparent;
+    border-radius: var(--member-radius-sm);
+    background: var(--brand-600);
+    color: var(--brand-contrast);
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.15s, opacity 0.2s;
+    box-shadow: var(--brand-glow);
+    user-select: none;
+}
+
+body.member-portal .ds-btn-primary:hover:not(:disabled),
+body.member-portal .btn-add:hover,
+body.member-portal .btn-modal-submit:hover {
+    background: var(--brand-700);
+    color: var(--brand-contrast);
+    box-shadow: none;
+    transform: none;
+}
+
+body.member-portal .ds-btn:active:not(:disabled),
+body.member-portal .btn-add:active,
+body.member-portal .btn-modal-submit:active,
+body.member-portal .btn-modal-cancel:active,
+body.member-portal .booking-form-back:active {
+    transform: scale(0.98);
+}
+
+body.member-portal .ds-btn:disabled,
+body.member-portal .ds-btn.is-loading,
+body.member-portal .btn-add:disabled,
+body.member-portal .btn-modal-submit:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    box-shadow: none;
+}
+
+body.member-portal .ds-btn-outline,
+body.member-portal .ds-btn-secondary,
+body.member-portal .btn-modal-cancel,
+body.member-portal .booking-form-back {
+    height: auto;
+    min-height: 44px;
+    padding: 10px 22px;
+    border: 1px solid rgba(145, 158, 171, 0.32);
+    border-radius: var(--member-radius-sm);
+    background: #fff;
+    color: var(--foreground);
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: var(--member-shadow);
+    transition: all 0.2s;
+}
+
+body.member-portal .ds-btn-outline:hover:not(:disabled),
+body.member-portal .ds-btn-secondary:hover:not(:disabled),
+body.member-portal .btn-modal-cancel:hover,
+body.member-portal .booking-form-back:hover {
+    border-color: var(--brand-600);
+    color: var(--brand-ink);
+    background: var(--brand-soft);
+    box-shadow: none;
+}
+
+body.member-portal[data-theme="dark"] .ds-btn-primary,
+body.member-portal[data-theme="dark"] .btn-add,
+body.member-portal[data-theme="dark"] .btn-modal-submit,
+[data-theme="dark"] body.member-portal .ds-btn-primary,
+[data-theme="dark"] body.member-portal .btn-add,
+[data-theme="dark"] body.member-portal .btn-modal-submit {
+    background: var(--brand-600);
+    color: var(--brand-contrast);
+    box-shadow: var(--brand-glow);
+}
+
+body.member-portal[data-theme="dark"] .ds-btn-primary:hover:not(:disabled),
+body.member-portal[data-theme="dark"] .btn-add:hover,
+body.member-portal[data-theme="dark"] .btn-modal-submit:hover,
+[data-theme="dark"] body.member-portal .ds-btn-primary:hover:not(:disabled),
+[data-theme="dark"] body.member-portal .btn-add:hover,
+[data-theme="dark"] body.member-portal .btn-modal-submit:hover {
+    background: var(--brand-700);
+}
+
+body.member-portal[data-theme="dark"] .ds-btn-outline,
+body.member-portal[data-theme="dark"] .ds-btn-secondary,
+body.member-portal[data-theme="dark"] .btn-modal-cancel,
+body.member-portal[data-theme="dark"] .booking-form-back,
+[data-theme="dark"] body.member-portal .ds-btn-outline,
+[data-theme="dark"] body.member-portal .ds-btn-secondary,
+[data-theme="dark"] body.member-portal .btn-modal-cancel,
+[data-theme="dark"] body.member-portal .booking-form-back {
+    background: var(--background);
+    border-color: var(--border);
+    color: var(--muted-foreground);
+}
+
+body.member-portal[data-theme="dark"] .ds-btn-outline:hover:not(:disabled),
+body.member-portal[data-theme="dark"] .ds-btn-secondary:hover:not(:disabled),
+body.member-portal[data-theme="dark"] .btn-modal-cancel:hover,
+body.member-portal[data-theme="dark"] .booking-form-back:hover,
+[data-theme="dark"] body.member-portal .ds-btn-outline:hover:not(:disabled),
+[data-theme="dark"] body.member-portal .ds-btn-secondary:hover:not(:disabled),
+[data-theme="dark"] body.member-portal .btn-modal-cancel:hover,
+[data-theme="dark"] body.member-portal .booking-form-back:hover {
+    background: var(--brand-soft);
+    color: var(--foreground);
+    border-color: var(--gold);
+}
+
+/* Complimentary CTAs: indigo kit primary (admin parity) */
+body.member-portal .complimentary-summary__cta.ds-btn,
+body.member-portal a.complimentary-summary__cta.ds-btn-primary {
+    height: auto;
+    min-height: 44px;
+    padding: 10px 22px;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 700;
+    border-radius: var(--member-radius-sm);
+    background: var(--brand-600);
+    color: var(--brand-contrast);
+    border: 1px solid transparent;
+    box-shadow: var(--brand-glow);
+    text-decoration: none;
+    opacity: 1;
+}
+
+body.member-portal .complimentary-summary__cta.ds-btn:hover,
+body.member-portal a.complimentary-summary__cta.ds-btn-primary:hover {
+    background: var(--brand-700);
+    color: var(--brand-contrast);
+    opacity: 1;
+    box-shadow: none;
+}
+
+body.member-portal[data-theme="dark"] .complimentary-summary__cta.ds-btn,
+body.member-portal[data-theme="dark"] a.complimentary-summary__cta.ds-btn-primary,
+[data-theme="dark"] body.member-portal .complimentary-summary__cta.ds-btn,
+[data-theme="dark"] body.member-portal a.complimentary-summary__cta.ds-btn-primary {
+    background: var(--brand-600);
+    color: var(--brand-contrast);
+    box-shadow: var(--brand-glow);
+}
+
+body.member-portal[data-theme="dark"] .complimentary-summary__cta.ds-btn:hover,
+body.member-portal[data-theme="dark"] a.complimentary-summary__cta.ds-btn-primary:hover,
+[data-theme="dark"] body.member-portal .complimentary-summary__cta.ds-btn:hover,
+[data-theme="dark"] body.member-portal a.complimentary-summary__cta.ds-btn-primary:hover {
+    background: var(--brand-700);
+    color: var(--brand-contrast);
+}
+
+body.member-portal .ds-btn-md {
+    min-height: 36px;
+    padding: 5px 15px;
+    font-size: 14px;
+    line-height: 24px;
+}
+
+body.member-portal .ds-btn-sm {
+    min-height: 32px;
+    padding: 3px 9px;
+    font-size: 13px;
+    line-height: 22px;
+}
+
+body.member-portal .ds-btn-sm.ds-btn-primary,
+body.member-portal .ds-btn-sm.ds-btn-outline,
+body.member-portal .ds-btn-sm.ds-btn-secondary {
+    box-shadow: none;
+}
+
+body.member-portal .ds-btn-lg > i[class*="fa-"],
+body.member-portal .btn-add > i[class*="fa-"],
+body.member-portal .btn-modal-submit > i[class*="fa-"],
+body.member-portal .btn-modal-cancel > i[class*="fa-"],
+body.member-portal .booking-form-back > i[class*="fa-"] {
+    font-size: 18px;
+    line-height: 1;
+}
+
+body.member-portal .ds-btn-md > i[class*="fa-"] {
+    font-size: 16px;
+    line-height: 1;
+}
+
+body.member-portal .ds-btn-sm > i[class*="fa-"] {
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* ----- Tables ----- */
+body.member-portal .table-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--member-shadow-md);
+}
+
+/* Legacy non-kit tables only — kit `.ds-table` lists use admin-ds row padding */
+body.member-portal .table-wrap:not(:has(.ds-table)) table {
+    font-size: 13px;
+}
+
+body.member-portal .table-wrap:not(:has(.ds-table)) th {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--muted-foreground);
+    background: var(--surface);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+body.member-portal .table-wrap:not(:has(.ds-table)) td {
+    padding: 14px 20px;
+    border-bottom: 1px dashed var(--border);
+}
+
+body.member-portal .table-wrap:not(:has(.ds-table)) tbody tr:last-child td {
+    border-bottom: none;
+}
+
+body.member-portal .table-wrap:not(:has(.ds-table)) tbody tr:hover td {
+    background: color-mix(in srgb, var(--gold) 6%, var(--background));
+}
+
+body.member-portal .entries-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    height: auto;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    box-sizing: border-box;
+}
+
+/* ----- List shell + ds-table kit (indigo light chrome) ----- */
+body.member-portal .ds-list-shell .toolbar-header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+body.member-portal .ds-list-shell .toolbar {
+    gap: 16px;
+}
+
+body.member-portal .ds-list-shell .toolbar-header {
+    min-height: 48px;
+}
+
+/* Fuse title toolbar + table into one elevated list card */
+body.member-portal .ds-list-shell .toolbar:has(+ .table-wrap.ds-table-card),
+body.member-portal .ds-list-shell > .toolbar-header:has(+ .table-wrap.ds-table-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 0;
+    padding: 18px 24px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: var(--member-radius) var(--member-radius) 0 0;
+    box-shadow: var(--member-shadow-md);
+}
+
+body.member-portal .ds-list-shell .toolbar:has(+ .table-wrap.ds-table-card) .toolbar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+    min-height: 48px;
+}
+
+/* Kit .ds-table-toolbar owns padding/metrics (admin-ds.css) — avoid double-inset on member.
+   Keep gap between status tabs and filter bar (admin transactions = 16px toolbar gap). */
+body.member-portal .ds-list-shell .toolbar:has(+ .table-wrap.ds-table-card):has(> .toolbar-controls-bar.ds-table-toolbar) {
+    padding: 0;
+    gap: 16px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* Tabs sit above the table card — not inside its top padding (admin parity) */
+body.member-portal .ds-list-shell .toolbar:has(+ .table-wrap.ds-table-card):has(> .toolbar-controls-bar.ds-table-toolbar) > .toolbar-header.ds-list-tabs-row {
+    padding: 0;
+}
+
+/* Split tabs toolbar (Bookings-style .ds-list-head) → space before filter+table card */
+body.member-portal:has(.admin-shell) .ds-list-shell .toolbar.ds-list-head {
+    margin-bottom: 20px;
+}
+
+/* Inline filter cluster: kit 16px between Type/Member/Search; hug cluster on the right (no stretched dead zone inside the group) */
+body.member-portal:has(.admin-shell) .ds-list-shell .ds-table-toolbar-primary > .ds-toolbar-filters-inline {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 16px;
+    min-width: 0;
+    margin-left: auto;
+}
+
+body.member-portal .ds-list-shell .toolbar + .table-wrap.ds-table-card,
+body.member-portal .ds-list-shell > .toolbar-header + .table-wrap.ds-table-card {
+    margin-top: 0;
+    border-top: none;
+    border-radius: 0 0 var(--member-radius) var(--member-radius);
+}
+
+body.member-portal .team-members-section.ds-list-shell .section-header:has(+ .table-wrap.ds-table-card) {
+    margin-bottom: 0;
+    padding: 18px 24px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: var(--member-radius) var(--member-radius) 0 0;
+    box-shadow: var(--member-shadow-md);
+}
+
+body.member-portal .team-members-section.ds-list-shell .section-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+body.member-portal[data-theme="dark"] .team-members-section.ds-list-shell .section-header h2,
+[data-theme="dark"] body.member-portal .team-members-section.ds-list-shell .section-header h2 {
+    color: var(--foreground);
+}
+
+body.member-portal .team-members-section.ds-list-shell .section-header + .table-wrap.ds-table-card {
+    margin-top: 0;
+    border-top: none;
+    border-radius: 0 0 var(--member-radius) var(--member-radius);
+    box-shadow: var(--member-shadow-md);
+}
+
+body.member-portal .ds-list-shell .table-wrap.ds-table-card,
+body.member-portal .team-members-section .table-wrap.ds-table-card {
+    margin-top: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--member-radius);
+    box-shadow: var(--member-shadow-md);
+    background: var(--background);
+    overflow: hidden;
+}
+
+body.member-portal .team-members-section.ds-list-shell .section-header + .table-wrap.ds-table-card {
+    margin-top: 0;
+}
+
+body.member-portal .ds-list-shell .table-wrap.ds-table-card:has(.ui-select.is-open),
+body.member-portal .team-members-section .table-wrap.ds-table-card:has(.ui-select.is-open) {
+    overflow: visible;
+}
+
+body.member-portal .ds-list-shell .ds-table-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--navy) 25%, transparent) transparent;
+}
+
+body.member-portal .ds-list-shell .ds-table-scroll .ds-table {
+    width: 100%;
+}
+
+/* Without admin-shell, keep local ds-table cell chrome; with shell, admin-ds is the single source */
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table th,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell table.ds-table th {
+    background: var(--surface);
+    color: var(--muted-foreground);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table td,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell table.ds-table td {
+    padding: 16px 12px;
+    font-size: 14px;
+    color: var(--foreground);
+    border-bottom: 1px dashed var(--border);
+    vertical-align: middle;
+}
+
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table th:first-child,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table td:first-child,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell table.ds-table th:first-child,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell table.ds-table td:first-child {
+    padding-left: 24px;
+}
+
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table th:last-child,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table td:last-child,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell table.ds-table th:last-child,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell table.ds-table td:last-child {
+    padding-right: 24px;
+}
+
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table tbody tr:last-child td,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell table.ds-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table > tbody > tr:hover > td,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell table.ds-table > tbody > tr:hover > td {
+    background: color-mix(in srgb, var(--gold) 6%, var(--background));
+}
+
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table tbody tr.ds-table-state-row:hover td,
+body.member-portal:not(:has(.admin-shell)) .ds-list-shell .ds-table > tbody > tr.ds-table-state-row:hover > td {
+    background: transparent;
+}
+
+body.member-portal .ds-list-shell .ds-table th.ds-col-actions,
+body.member-portal .ds-list-shell .ds-table td.ds-col-actions {
+    width: 70px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+body.member-portal .ds-list-shell .ds-table-empty,
+body.member-portal .ds-list-shell .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--muted-foreground);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+body.member-portal .ds-list-shell .ds-table-empty i,
+body.member-portal .ds-list-shell .empty-state i {
+    color: var(--gold);
+    opacity: 0.85;
+}
+
+/* ----- Forms (member profile + booking) -----
+   Profile uses .member-form-page + .admin-form-page for D–XL sizing from app-shell.
+   Visibility is driven only by .portal-tab-panel.is-active (not .admin-form-page.is-open). */
+
+body.member-portal .member-form-page .modal-field > label:not(.sr-only),
+body.member-portal .booking-form-page .modal-field > label:not(.sr-only) {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 8px;
+}
+
+body.member-portal .member-form-page .modal-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.member-portal .member-form-page .modal-field select,
+body.member-portal .booking-form-page .modal-field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.cal-helper-count),
+body.member-portal .booking-form-page .modal-field select:not(.cal-step-select):not(.cal-helper-select) {
+    height: var(--form-input-h);
+    font-size: var(--form-input-fs);
+    border-radius: var(--form-radius);
+}
+
+body.member-portal .member-form-page .modal-field textarea,
+body.member-portal .booking-form-page .modal-field textarea {
+    min-height: var(--form-textarea-min-h);
+    font-size: var(--form-input-fs);
+    border-radius: var(--form-radius);
+}
+
+body.member-portal .member-form-page .modal-field input:focus,
+body.member-portal .member-form-page .modal-field select:focus,
+body.member-portal .member-form-page .modal-field textarea:focus,
+body.member-portal .booking-form-page .modal-field input:focus,
+body.member-portal .booking-form-page .modal-field select:focus,
+body.member-portal .booking-form-page .modal-field textarea:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 1px var(--navy);
+    outline: none;
+}
+
+body.member-portal[data-theme="dark"] .member-form-page .modal-field input:focus,
+body.member-portal[data-theme="dark"] .member-form-page .modal-field select:focus,
+body.member-portal[data-theme="dark"] .member-form-page .modal-field textarea:focus,
+body.member-portal[data-theme="dark"] .booking-form-page .modal-field input:focus,
+body.member-portal[data-theme="dark"] .booking-form-page .modal-field select:focus,
+body.member-portal[data-theme="dark"] .booking-form-page .modal-field textarea:focus,
+[data-theme="dark"] body.member-portal .member-form-page .modal-field input:focus,
+[data-theme="dark"] body.member-portal .booking-form-page .modal-field input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold);
+}
+
+body.member-portal .booking-form-page .booking-form-card {
+    border-radius: 16px;
+    box-shadow: var(--member-shadow-md);
+}
+
+body.member-portal .booking-form-actions {
+    border-top: 1px dashed var(--border);
+}
+
+body.member-portal .is-hidden {
+    display: none !important;
+}
+
+body.member-portal .booking-availability-hint.is-visible,
+body.member-portal .booking-complimentary-hint.is-visible,
+body.member-portal .booking-form-error.is-visible {
+    display: block !important;
+}
+
+body.member-portal .booking-availability-hint {
+    border-left: 3px solid var(--brand-600);
+    background: var(--brand-50);
+    border-color: var(--brand-200);
+    color: var(--ink-800);
+    font-weight: 500;
+}
+
+body.member-portal[data-theme="dark"] .booking-availability-hint,
+[data-theme="dark"] body.member-portal .booking-availability-hint {
+    background: rgb(79 70 229 / 0.1);
+    border-color: rgb(79 70 229 / 0.24);
+    color: var(--brand-400);
+    border-left-color: var(--gold);
+}
+
+body.member-portal .booking-complimentary-hint {
+    padding: 8px 12px;
+    border-radius: var(--member-radius-sm);
+    background: color-mix(in srgb, var(--navy) 4%, var(--background));
+    border: 1px solid var(--border);
+}
+
+body.member-portal .booking-complimentary-hint.is-ok {
+    color: #166534;
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+}
+
+body.member-portal .booking-complimentary-hint.is-warn {
+    color: #92400e;
+    border-color: #fde68a;
+    background: #fffbeb;
+}
+
+body.member-portal .booking-complimentary-hint.is-error {
+    color: #991b1b;
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+
+body.member-portal[data-theme="dark"] .booking-complimentary-hint.is-ok,
+[data-theme="dark"] body.member-portal .booking-complimentary-hint.is-ok {
+    color: #86efac;
+    border-color: rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.12);
+}
+
+body.member-portal[data-theme="dark"] .booking-complimentary-hint.is-warn,
+[data-theme="dark"] body.member-portal .booking-complimentary-hint.is-warn {
+    color: var(--brand-400);
+    border-color: rgba(245, 158, 11, 0.35);
+    background: rgba(245, 158, 11, 0.12);
+}
+
+body.member-portal[data-theme="dark"] .booking-complimentary-hint.is-error,
+[data-theme="dark"] body.member-portal .booking-complimentary-hint.is-error {
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.12);
+}
+
+body.member-portal .booking-form-page .modal-field.is-invalid .field-error,
+body.member-portal .member-form-page .modal-field.is-invalid .field-error {
+    display: block;
+    color: #b91c1c;
+}
+
+body.member-portal[data-theme="dark"] .booking-form-page .modal-field.is-invalid .field-error,
+body.member-portal[data-theme="dark"] .member-form-page .modal-field.is-invalid .field-error,
+[data-theme="dark"] body.member-portal .booking-form-page .modal-field.is-invalid .field-error {
+    color: #fca5a5;
+}
+
+body.member-portal .booking-form-page .modal-field.is-invalid .input-icon-wrap select,
+body.member-portal .booking-form-page .modal-field.is-invalid .input-icon-wrap input,
+body.member-portal .booking-form-page .modal-field.is-invalid .input-icon-wrap textarea,
+body.member-portal .member-form-page .modal-field.is-invalid .input-icon-wrap select,
+body.member-portal .member-form-page .modal-field.is-invalid .input-icon-wrap input,
+body.member-portal .member-form-page .modal-field.is-invalid .input-icon-wrap textarea {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.25) !important;
+}
+
+body.member-portal .booking-form-error.is-visible {
+    border-left: 3px solid #dc2626;
+}
+
+body.member-portal .booking-form-page .btn-modal-cancel,
+body.member-portal .booking-form-page .btn-modal-submit,
+body.member-portal .member-form-page .btn-modal-submit {
+    min-height: var(--form-btn-h);
+    font-size: var(--form-btn-fs);
+    padding: 0 var(--form-btn-px);
+}
+
+/* Checkbox / hint (shared booking partial, if ever shown) */
+body.member-portal .modal-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--foreground);
+    cursor: pointer;
+}
+
+body.member-portal .modal-checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--navy);
+    cursor: pointer;
+}
+
+body.member-portal .modal-field-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted-foreground);
+}
+
+body.member-portal .input-icon-wrap.date-field input[type="date"] {
+    color-scheme: light;
+}
+
+body.member-portal[data-theme="dark"] .input-icon-wrap.date-field input[type="date"],
+[data-theme="dark"] body.member-portal .input-icon-wrap.date-field input[type="date"] {
+    color-scheme: dark;
+}
+
+/* ----- UiSelect focus (indigo) ----- */
+body.member-portal .ui-select-trigger:focus,
+body.member-portal .ui-select-trigger:focus-visible,
+body.member-portal .ui-select.is-open .ui-select-trigger {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 1px var(--navy);
+}
+
+body.member-portal .ui-select-list [role="option"].is-selected {
+    background: var(--gold-light);
+    color: var(--navy);
+    font-weight: 600;
+}
+
+body.member-portal[data-theme="dark"] .ui-select-trigger:focus,
+body.member-portal[data-theme="dark"] .ui-select-trigger:focus-visible,
+body.member-portal[data-theme="dark"] .ui-select.is-open .ui-select-trigger,
+[data-theme="dark"] body.member-portal .ui-select-trigger:focus,
+[data-theme="dark"] body.member-portal .ui-select.is-open .ui-select-trigger {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold);
+}
+
+/* ----- Booking calendar: indigo kit accents ----- */
+body.member-portal .cal-day-cell:hover:not(.disabled):not(.active) {
+    background: var(--gold-light);
+    color: var(--navy);
+}
+
+body.member-portal .cal-day-cell.active {
+    background: var(--navy) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgb(79 70 229 / 0.28);
+}
+
+body.member-portal .cal-day-cell.focus:not(.active) {
+    outline: 2px solid var(--gold);
+    outline-offset: -2px;
+}
+
+body.member-portal .cal-slot-chip {
+    border-color: color-mix(in srgb, var(--navy) 18%, #e4e6ea);
+    color: var(--navy);
+}
+
+body.member-portal .cal-slot-chip:hover:not(.booked):not(.selected) {
+    background: var(--gold-light);
+    border-color: var(--gold);
+}
+
+body.member-portal .cal-slot-chip.selected {
+    background: var(--navy) !important;
+    border-color: var(--navy) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgb(79 70 229 / 0.24);
+}
+
+body.member-portal .cal-slot-chip.in-range {
+    background: var(--gold-light) !important;
+    border-color: var(--gold) !important;
+    color: var(--navy) !important;
+}
+
+body.member-portal[data-theme="dark"] .cal-day-cell.active,
+[data-theme="dark"] body.member-portal .cal-day-cell.active {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+    box-shadow: 0 4px 12px rgb(79 70 229 / 0.24);
+}
+
+body.member-portal[data-theme="dark"] .cal-slot-chip.selected,
+[data-theme="dark"] body.member-portal .cal-slot-chip.selected {
+    background: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--navy) !important;
+}
+
+/* ----- Icon action buttons ----- */
+body.member-portal .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--muted-foreground);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+body.member-portal .icon-btn:hover {
+    border-color: color-mix(in srgb, var(--gold) 55%, var(--border));
+    color: var(--gold-dark, var(--gold));
+    background: var(--gold-light);
+}
+
+/* ----- Status pills: LG size parity; indigo kit tones ----- */
+body.member-portal .status-pill,
+body.member-portal .booking-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+body.member-portal .status-pill.Available {
+    background: #d1fae5;
+    color: #047857;
+    border-color: transparent;
+}
+
+body.member-portal .status-pill.completed,
+body.member-portal .status-pill.deposit,
+body.member-portal .booking-status-pill.completed {
+    background: color-mix(in srgb, var(--navy) 8%, #fff);
+    color: var(--navy);
+    border-color: color-mix(in srgb, var(--navy) 14%, transparent);
+}
+
+body.member-portal .status-pill.rent {
+    background: color-mix(in srgb, var(--gold) 16%, #fff);
+    color: var(--gold-dark, #4338CA);
+}
+
+body.member-portal[data-theme="dark"] .status-pill.Available,
+[data-theme="dark"] body.member-portal .status-pill.Available {
+    background: rgba(34, 197, 94, 0.18);
+    color: #6ee7b7;
+}
+
+body.member-portal[data-theme="dark"] .status-pill.completed,
+body.member-portal[data-theme="dark"] .status-pill.deposit,
+body.member-portal[data-theme="dark"] .booking-status-pill.completed,
+[data-theme="dark"] body.member-portal .status-pill.completed,
+[data-theme="dark"] body.member-portal .status-pill.deposit {
+    background: rgb(79 70 229 / 0.16);
+    color: var(--brand-400);
+}
+
+body.member-portal[data-theme="dark"] .status-pill.rent,
+[data-theme="dark"] body.member-portal .status-pill.rent {
+    background: rgb(79 70 229 / 0.14);
+    color: var(--brand-300);
+}
+
+/* ----- Section / utility (replace inline styles) ----- */
+body.member-portal .section-title-icon {
+    color: var(--gold);
+    margin-right: 8px;
+}
+
+body.member-portal .page-title .section-title-icon {
+    margin-right: 8px;
+}
+
+body.member-portal .text-uppercase {
+    text-transform: uppercase;
+}
+
+body.member-portal .profile-business-fields {
+    margin-top: 8px;
+}
+
+body.member-portal .profile-business-fields.is-hidden,
+body.member-portal #setPwBannerWrap.is-hidden,
+body.member-portal #profileCurrentPasswordWrap.is-hidden {
+    display: none !important;
+}
+
+body.member-portal #setPwBannerWrap:not(.is-hidden) {
+    display: block;
+}
+
+body.member-portal #portalMainTabs.is-hidden {
+    display: none !important;
+}
+
+body.member-portal .empty-state {
+    padding: 36px 20px;
+}
+
+body.member-portal .empty-state i {
+    color: var(--gold);
+    opacity: 0.85;
+}
+
+body.member-portal .page-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--foreground);
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+body.member-portal .booking-form-page .page-title i {
+    color: var(--gold);
+    margin-right: 8px;
+}
+
+body.member-portal .toolbar-header .page-title {
+    gap: 10px;
+}
+
+/* ----- ds-form-page: float fields + card layout (indigo focus) ----- */
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .booking-form-card,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .profile-card {
+    border: 1px solid var(--border);
+    border-radius: var(--member-radius);
+    box-shadow: var(--member-shadow-md);
+    padding: 24px;
+    background: var(--background);
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--form-field-gap, 20px);
+    align-items: start;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) > .modal-field,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) > .ds-field {
+    min-width: 0;
+    width: 100%;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) .full-width,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) .ds-field-span-full {
+    grid-column: 1 / -1;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .booking-form-actions,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-form-page-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border);
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field.ds-field-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .modal-field.ds-field-float {
+    --form-input-h: 56px;
+    --member-control-bd: rgba(145, 158, 171, 0.32);
+    position: relative;
+    display: block;
+    gap: 0;
+    margin: 0;
+    min-width: 0;
+    overflow: visible;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float > .ui-select,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float > .ui-time-picker,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float > .ds-time-picker,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float > .ds-input,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float > .ds-textarea,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float > .input-icon-wrap {
+    position: relative;
+    z-index: 0;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float > .ds-label-float {
+    position: absolute;
+    left: 10px;
+    top: calc(var(--form-input-h) / 2);
+    z-index: 95;
+    max-width: calc(100% - 2.5rem);
+    margin: 0;
+    padding: 0 6px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--muted-foreground);
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform: translateY(-50%);
+    transition: top 0.15s, font-size 0.15s, line-height 0.15s, color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float.ds-field-float-always > .ds-label-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float.is-filled > .ds-label-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float.is-focused > .ds-label-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:focus-within > .ds-label-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:has(.ui-select.is-open) > .ds-label-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:has(.ui-time-picker.is-open) > .ds-label-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:has(.ds-time-picker.is-open) > .ds-label-float {
+    top: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--foreground);
+    overflow: visible;
+    text-overflow: clip;
+    background-color: var(--background);
+    box-shadow: 0 0 0 4px var(--background);
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float.is-focused > .ds-label-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:focus-within > .ds-label-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:has(.ui-select.is-open) > .ds-label-float {
+    color: var(--navy);
+}
+
+body.member-portal[data-theme="dark"] :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float.is-focused > .ds-label-float,
+body.member-portal[data-theme="dark"] :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:focus-within > .ds-label-float,
+body.member-portal[data-theme="dark"] :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:has(.ui-select.is-open) > .ds-label-float,
+[data-theme="dark"] body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float.is-focused > .ds-label-float,
+[data-theme="dark"] body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:focus-within > .ds-label-float {
+    color: var(--gold);
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .modal-field.is-invalid.ds-field-float > .ds-label-float,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float.is-error > .ds-label-float {
+    color: #b91c1c;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-input,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-textarea,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ui-select-trigger,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .modal-field.ds-field-float input.ds-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .modal-field.ds-field-float select.ds-input:not(.cal-step-select):not(.cal-helper-select) {
+    width: 100%;
+    min-height: var(--form-input-h);
+    height: var(--form-input-h);
+    padding: 15px 14px;
+    border: 1px solid var(--member-control-bd, var(--border));
+    border-radius: var(--member-radius-sm);
+    background: var(--background);
+    color: var(--foreground);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    box-sizing: border-box;
+    box-shadow: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-textarea {
+    height: auto;
+    min-height: 112px;
+    padding: 22px 14px 12px;
+    resize: vertical;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ui-select-trigger {
+    padding: 0 40px 0 14px;
+    display: flex;
+    align-items: center;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-input:hover:not(:disabled),
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-textarea:hover:not(:disabled),
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ui-select-trigger:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--navy) 22%, var(--border));
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-input:focus,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-textarea:focus,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ui-select-trigger:focus,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ui-select-trigger:focus-visible,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ui-select.is-open .ui-select-trigger {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 1px var(--navy);
+}
+
+body.member-portal[data-theme="dark"] :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-input:focus,
+body.member-portal[data-theme="dark"] :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-textarea:focus,
+body.member-portal[data-theme="dark"] :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ui-select-trigger:focus,
+body.member-portal[data-theme="dark"] :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ui-select.is-open .ui-select-trigger,
+[data-theme="dark"] body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-input:focus,
+[data-theme="dark"] body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ui-select.is-open .ui-select-trigger {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px var(--gold);
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .modal-field.is-invalid.ds-field-float .ds-input,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .modal-field.is-invalid.ds-field-float .ds-textarea,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .modal-field.is-invalid.ds-field-float .ui-select-trigger {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.25) !important;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-input:disabled,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float .ds-textarea:disabled,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float.is-disabled .ds-input,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float.is-disabled .ds-textarea {
+    background: color-mix(in srgb, var(--surface) 88%, var(--border));
+    color: var(--muted-foreground);
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-input::placeholder,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-textarea::placeholder {
+    color: transparent;
+}
+
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:not(.is-filled) .ui-select-trigger.is-empty,
+body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page .ds-field-float:not(.is-filled) > select.ds-input.is-empty {
+    color: transparent;
+}
+
+@media (max-width: 900px) {
+    body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    body.member-portal :is(.member-form-page, .booking-form-page, .admin-form-page).ds-form-page :is(.modal-form-grid, .ds-form-grid) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ----- Auth pages (login + set-password) — light indigo kit ----- */
+body.auth-page {
+    --brand: #4F46E5;
+    --brand-600: #4F46E5;
+    --brand-700: #4338CA;
+    --brand-500: #6366F1;
+    --brand-ink: #4F46E5;
+    --brand-contrast: #fff;
+    --brand-soft: rgb(79 70 229 / 0.08);
+    --brand-glow: 0 8px 16px 0 rgb(79 70 229 / 0.24);
+    --navy: var(--brand-600);
+    --navy-2: var(--brand-700);
+    --gold: var(--brand-600);
+    --gold-dark: var(--brand-700);
+    --gold-light: var(--brand-soft);
+    --gold-accent: var(--brand-500);
+    --surface: #f4f6f8;
+    --background: #ffffff;
+    --foreground: #212b36;
+    --muted-foreground: #637381;
+    --border: rgba(145, 158, 171, 0.24);
+    --font-primary: "Public Sans", Inter, system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background: var(--surface);
+    font-family: var(--font-primary);
+    color: var(--foreground);
+    color-scheme: light;
+}
+
+/* Belt: auth stays light indigo even if storage had dark */
+html[data-theme="dark"] body.auth-page,
+body.auth-page[data-theme="dark"] {
+    --surface: #f4f6f8;
+    --background: #ffffff;
+    --foreground: #212b36;
+    --muted-foreground: #637381;
+    color-scheme: light;
+    background: var(--surface);
+    color: var(--foreground);
+}
+
+body.auth-page *,
+body.auth-page *::before,
+body.auth-page *::after {
+    box-sizing: border-box;
+}
+
+body.auth-page .auth-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+body.auth-page .auth-container {
+    width: 100%;
+    max-width: 460px;
+}
+
+body.auth-page .auth-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+}
+
+body.auth-page .auth-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--brand-600) 0%, var(--brand-400) 100%);
+}
+
+body.auth-page .auth-logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+body.auth-page .auth-logo img {
+    height: 100px;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+body.auth-page .auth-logo .logo-light {
+    display: block;
+}
+
+body.auth-page .auth-logo .logo-dark {
+    display: none;
+}
+
+body.auth-page .auth-logo p {
+    font-size: 13px;
+    color: #737680;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+body.auth-page .auth-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #212b36;
+    margin-bottom: 6px;
+}
+
+body.auth-page .auth-subtitle {
+    font-size: 14px;
+    color: #737680;
+    margin-bottom: 24px;
+}
+
+body.auth-page .auth-muted {
+    color: #737680;
+}
+
+body.auth-page .auth-muted.auth-helper,
+body.auth-page .auth-helper {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+body.auth-page .auth-forgot-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+body.auth-page .auth-forgot-copy {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+body.auth-page .auth-link {
+    color: var(--brand-600);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.auth-page .auth-link:hover {
+    color: #212b36;
+}
+
+body.auth-page .auth-tabs {
+    display: flex;
+    background: #f5f6f8;
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 28px;
+    gap: 4px;
+}
+
+body.auth-page .auth-tab {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    font-family: var(--font-primary);
+    font-size: 14px;
+    font-weight: 500;
+    color: #737680;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+}
+
+body.auth-page .auth-tab:hover { color: #212b36; }
+
+body.auth-page .auth-tab.active {
+    background: #ffffff;
+    color: #212b36;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+body.auth-page .auth-form { display: none; }
+body.auth-page .auth-form.active { display: block; }
+body.auth-page .auth-form.is-hidden,
+body.auth-page .auth-panel.is-hidden,
+body.auth-page .auth-section.is-hidden {
+    display: none !important;
+}
+
+body.auth-page .auth-panel:not(.is-hidden) {
+    display: block;
+}
+
+body.auth-page .form-group {
+    margin-bottom: 18px;
+}
+
+body.auth-page .form-group.label-left,
+body.auth-page .form-group.align-start {
+    text-align: left;
+}
+
+body.auth-page .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #212b36;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+body.auth-page .form-input {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e4e6ea;
+    border-radius: 8px;
+    font-family: var(--font-primary);
+    font-size: 14px;
+    color: #212b36;
+    background: #ffffff;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+body.auth-page .form-input:focus {
+    border-color: var(--brand-600);
+    box-shadow: 0 0 0 3px rgb(79 70 229 / 0.16);
+}
+
+body.auth-page .form-input::placeholder { color: var(--muted-foreground); }
+
+body.auth-page .form-input.error {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+body.auth-page .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+body.auth-page .btn-auth {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    background: var(--brand-600);
+    color: var(--brand-contrast);
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+    text-decoration: none;
+    box-shadow: var(--brand-glow);
+}
+
+body.auth-page .btn-auth:hover {
+    background: var(--brand-700);
+    transform: translateY(-1px);
+    box-shadow: var(--brand-glow);
+    color: var(--brand-contrast);
+}
+
+body.auth-page .btn-auth:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+body.auth-page .btn-auth .spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: member-auth-spin 0.6s linear infinite;
+}
+
+body.auth-page .btn-auth.loading .spinner { display: block; }
+body.auth-page .btn-auth.loading .btn-text { display: none; }
+
+@keyframes member-auth-spin {
+    to { transform: rotate(360deg); }
+}
+
+body.auth-page .auth-alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: none;
+    align-items: center;
+    gap: 8px;
+}
+
+body.auth-page .auth-alert.show { display: flex; }
+
+body.auth-page .auth-alert.success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+body.auth-page .auth-alert.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+body.auth-page .auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #737680;
+}
+
+body.auth-page .auth-footer a {
+    color: var(--brand-600);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+body.auth-page .auth-footer a:hover { color: #212b36; }
+
+body.auth-page .back-to-site {
+    text-align: center;
+    margin-top: 20px;
+}
+
+body.auth-page .back-to-site a {
+    font-size: 13px;
+    color: #737680;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+}
+
+body.auth-page .back-to-site a:hover { color: #212b36; }
+
+body.auth-page .password-wrap { position: relative; }
+body.auth-page .password-wrap .form-input { padding-right: 42px; }
+
+body.auth-page .password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    padding: 4px;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+body.auth-page .password-toggle:hover { color: #212b36; }
+
+body.auth-page .strength-bar {
+    height: 4px;
+    border-radius: 2px;
+    margin-top: 8px;
+    background: #e4e6ea;
+    overflow: hidden;
+}
+
+body.auth-page .strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s, background 0.3s;
+    border-radius: 2px;
+}
+
+body.auth-page .strength-label {
+    font-size: 11px;
+    margin-top: 4px;
+    color: #737680;
+}
+
+body.auth-page .state-panel {
+    text-align: center;
+    padding: 8px 0 4px;
+}
+
+body.auth-page .state-panel .state-icon {
+    font-size: 42px;
+    margin-bottom: 16px;
+    display: block;
+}
+
+body.auth-page .state-panel .state-icon.danger { color: #ef4444; }
+body.auth-page .state-panel .state-icon.warn { color: var(--brand-600); }
+body.auth-page .state-panel .state-icon.success { color: #22c55e; }
+body.auth-page .state-panel .state-icon.muted { color: var(--muted-foreground); }
+body.auth-page .state-panel .auth-subtitle { margin-bottom: 20px; }
+
+body.auth-page #checkingSection {
+    text-align: center;
+    padding: 28px 0;
+    color: #737680;
+    font-size: 14px;
+}
+
+body.auth-page #checkingSection i {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: var(--brand-600);
+}
+
+body.auth-page #checkingSection.is-hidden { display: none !important; }
+
+@media (max-width: 480px) {
+    body.auth-page .auth-card { padding: 28px 22px; }
+    body.auth-page .form-row { grid-template-columns: 1fr; }
+}
+
+/* Auth stays on light indigo belt (dark paint removed) */
+
+
+/* ----- Responsive ----- */
+@media (max-width: 768px) {
+    body.member-portal .info-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body.member-portal .info-card {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    body.member-portal .info-card:nth-child(odd) {
+        border-right: 1px solid var(--border);
+    }
+
+    body.member-portal .info-card:nth-last-child(-n+2) {
+        border-bottom: none;
+    }
+
+    body.member-portal .table-wrap:not(:has(.ds-table)) table {
+        font-size: 12px;
+    }
+
+    body.member-portal .table-wrap:not(:has(.ds-table)) th,
+    body.member-portal .table-wrap:not(:has(.ds-table)) td {
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 520px) {
+    body.member-portal .info-row {
+        grid-template-columns: 1fr;
+    }
+
+    body.member-portal .info-card,
+    body.member-portal .info-card:nth-child(odd) {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    body.member-portal .info-card:last-child {
+        border-bottom: none;
+    }
+}

@@ -1,0 +1,58 @@
+/* Shared design tokens — admin + client portal */
+:root {
+    --navy: #091123;
+    --navy-2: #0f1b33;
+    --gold: #c4975a;
+    --gold-dark: #8b6914;
+    --gold-accent: #c5a059;
+    --gold-light: rgba(196, 151, 90, 0.12);
+    --background: #ffffff;
+    --surface: #f8f9fb;
+    --foreground: #091123;
+    --muted: #f1f5f9;
+    --muted-foreground: #737680;
+    --border: #e4e6ea;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --radius-sm: 6px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.06);
+
+    /* Form Size Lab D–XL — admin add/edit forms + modals */
+    --form-input-h: 60px;
+    --form-input-fs: 16px;
+    --form-label-fs: 14px;
+    --form-icon-size: 16px;
+    --form-icon-left: 18px;
+    --form-icon-pad: 48px;
+    --form-btn-h: 52px;
+    --form-btn-fs: 16px;
+    --form-btn-px: 26px;
+    --form-field-gap: 20px;
+    --form-radius: 8px;
+    --form-textarea-min-h: 120px;
+    --form-textarea-py: 16px;
+}
+
+[data-theme="dark"],
+body[data-theme="dark"] {
+    --background: #1f2937;
+    --surface: #0b0f19;
+    --foreground: #f9fafb;
+    --muted: #111827;
+    --muted-foreground: #9ca3af;
+    --border: #374151;
+    --gold: #c5a059;
+    --gold-dark: #fbbf24;
+    --gold-light: rgba(196, 151, 90, 0.18);
+    color-scheme: dark;
+}
+
+/* Auth pages own their backgrounds; do not paint over .auth-page */
+[data-theme="dark"] body:not(.auth-page),
+body[data-theme="dark"]:not(.auth-page) {
+    background: var(--surface);
+    color: var(--foreground);
+}

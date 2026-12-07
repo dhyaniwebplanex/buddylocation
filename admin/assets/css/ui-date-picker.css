@@ -1,0 +1,401 @@
+/**
+ * Shared Design Kit calendar popover (sample `.ds-date-picker`).
+ * Scoped to admin app + enhanced hosts; member portal brand untouched.
+ */
+
+.ui-date-picker,
+.ds-date-picker {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+/* Native value input — keep type=date for IDs / min / max / onchange */
+.ui-date-picker > input[type="date"].ui-date-native,
+.ds-date-picker > input[type="date"].ui-date-native,
+.ui-date-picker > input[type="date"].ds-date-picker-value,
+.ds-date-picker > input[type="date"].ds-date-picker-value {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.ui-date-picker .ds-input-adorn-wrap,
+.ds-date-picker .ds-input-adorn-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+body.admin-app .ui-date-picker .ds-input-date-display,
+body.admin-app .ds-date-picker .ds-input-date-display,
+body.admin-app .ds-field-float .ui-date-picker .ds-input-date-display,
+body.admin-app .ds-field-float .ds-date-picker .ds-input-date-display {
+    width: 100%;
+    padding-right: 52px;
+    cursor: text;
+    font-variant-numeric: tabular-nums;
+}
+
+body.admin-app .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-date-picker .ds-input-date-display::placeholder,
+body.admin-app .ds-float-field:not(.is-filled):not(:focus-within) .ds-date-picker .ds-input-date-display::placeholder,
+body.admin-app .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ui-date-picker .ds-input-date-display::placeholder,
+body.admin-app .ds-float-field:not(.is-filled):not(:focus-within) .ui-date-picker .ds-input-date-display::placeholder {
+    color: transparent;
+}
+
+body.admin-app .ui-date-picker.is-open .ds-input-date-display,
+body.admin-app .ds-date-picker.is-open .ds-input-date-display {
+    color: var(--ink-800, #212b36);
+}
+
+/* Calendar adorn button — kit `.ds-input-adorn-btn` */
+body.admin-app .ui-date-picker .ds-date-picker-btn,
+body.admin-app .ds-date-picker .ds-date-picker-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-600, #637381);
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+}
+
+body.admin-app .ui-date-picker:hover .ds-date-picker-btn,
+body.admin-app .ds-date-picker:hover .ds-date-picker-btn,
+body.admin-app .ds-field-float:hover .ds-date-picker-btn,
+body.admin-app .ds-float-field:hover .ds-date-picker-btn {
+    background: rgba(145, 158, 171, 0.08);
+    color: var(--ink-800, #212b36);
+}
+
+body.admin-app .ui-date-picker.is-open .ds-date-picker-btn,
+body.admin-app .ds-date-picker.is-open .ds-date-picker-btn,
+body.admin-app .ds-field-float:focus-within .ds-date-picker-btn,
+body.admin-app .ds-float-field:focus-within .ds-date-picker-btn,
+body.admin-app .ds-field-float.is-filled .ds-date-picker-btn,
+body.admin-app .ds-float-field.is-filled .ds-date-picker-btn {
+    color: var(--brand-ink, var(--brand-600, #4F46E5));
+}
+
+/* Opaque calendar panel */
+body.admin-app .ui-date-picker .ds-date-picker-panel,
+body.admin-app .ds-date-picker .ds-date-picker-panel {
+    position: absolute;
+    z-index: 100;
+    left: 0;
+    top: calc(100% + 4px);
+    width: 296px;
+    max-width: calc(100vw - 2rem);
+    padding: 10px;
+    background-color: #fff;
+    background-color: var(--background, #fff);
+    background-image: none;
+    opacity: 1;
+    mix-blend-mode: normal;
+    isolation: isolate;
+    border-radius: 12px;
+    box-shadow: var(--shadow-dropdown, 0 0 2px 0 rgba(145, 158, 171, 0.24), -20px 20px 40px -4px rgba(145, 158, 171, 0.24));
+    box-sizing: border-box;
+    animation: ui-date-picker-in 0.15s ease-out;
+}
+
+body.admin-app .ui-date-picker .ds-date-picker-panel[hidden],
+body.admin-app .ds-date-picker .ds-date-picker-panel[hidden] {
+    display: none !important;
+}
+
+@keyframes ui-date-picker-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body.admin-app .ds-date-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding-bottom: 8px;
+}
+
+body.admin-app .ds-date-picker-month-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border: none;
+    border-radius: var(--radius-control, 8px);
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--ink-800, #212b36);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+body.admin-app .ds-date-picker-month-btn:hover {
+    background: rgb(145 158 171 / 0.08);
+}
+
+body.admin-app .ds-date-picker-month-btn i {
+    font-size: 11px;
+    color: var(--ink-600, #637381);
+    transition: transform 0.15s;
+}
+
+body.admin-app .ds-date-picker-month-btn.is-open i {
+    transform: rotate(180deg);
+}
+
+body.admin-app .ds-date-picker-nav {
+    display: flex;
+    align-items: center;
+}
+
+body.admin-app .ds-date-picker-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-600, #637381);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+body.admin-app .ds-date-picker-nav-btn:hover {
+    background: rgb(145 158 171 / 0.08);
+    color: var(--ink-800, #212b36);
+}
+
+body.admin-app .ds-date-picker-weekdays,
+body.admin-app .ds-date-picker-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    justify-items: center;
+}
+
+body.admin-app .ds-date-picker-weekdays {
+    padding-bottom: 4px;
+}
+
+body.admin-app .ds-date-picker-weekday {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: var(--ink-500, #919eab);
+}
+
+body.admin-app .ds-date-picker-day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 1px 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 400;
+    color: var(--ink-800, #212b36);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
+    outline: none;
+}
+
+body.admin-app .ds-date-picker-day.is-outside {
+    color: var(--ink-400, #c4cdd5);
+}
+
+body.admin-app .ds-date-picker-day:hover:not(:disabled):not(.is-selected) {
+    background: rgb(145 158 171 / 0.12);
+}
+
+body.admin-app .ds-date-picker-day.is-today:not(.is-selected) {
+    border-color: var(--brand-600, #4F46E5);
+}
+
+body.admin-app .ds-date-picker-day.is-selected {
+    background: transparent;
+    color: var(--ink-800, #212b36);
+    font-weight: 500;
+    border-color: var(--brand-600, #4F46E5);
+}
+
+body.admin-app .ds-date-picker-day.is-selected.is-outside {
+    color: var(--ink-800, #212b36);
+}
+
+body.admin-app .ds-date-picker-day.is-selected:hover {
+    background: color-mix(in srgb, var(--brand-600, #4F46E5) 6%, transparent);
+}
+
+body.admin-app .ds-date-picker-day:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-600, #4F46E5) 35%, transparent);
+}
+
+body.admin-app .ds-date-picker-day:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+body.admin-app .ds-date-picker-months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+body.admin-app .ds-date-picker-month-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 6px;
+    border: none;
+    border-radius: var(--radius-control, 8px);
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--ink-800, #212b36);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+body.admin-app .ds-date-picker-month-option:hover {
+    background: rgb(145 158 171 / 0.08);
+}
+
+body.admin-app .ds-date-picker-month-option.is-selected {
+    background: var(--brand-soft, rgb(79 70 229 / 0.08));
+    font-weight: 600;
+}
+
+body.admin-app .ds-field.is-disabled .ds-date-picker .ds-input-date-display,
+body.admin-app .ds-field.is-disabled .ds-date-picker-btn,
+body.admin-app .ds-field-float.is-disabled .ds-date-picker .ds-input-date-display,
+body.admin-app .ds-field-float.is-disabled .ds-date-picker-btn {
+    cursor: not-allowed;
+}
+
+/* Filter float hosts: display matches kit 56px control */
+body.admin-app .ds-list-shell .ds-float-field .ui-date-picker .ds-input-date-display,
+body.admin-app .ds-list-shell .ds-float-field .ds-date-picker .ds-input-date-display {
+    min-height: var(--form-input-h, 56px);
+    height: var(--form-input-h, 56px);
+    padding: 0 52px 0 14px;
+    border: 1px solid var(--ds-control-bd, var(--border));
+    border-radius: var(--radius-control, 8px);
+    background: var(--background, #fff);
+    color: var(--ink-800, #212b36);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+    box-sizing: border-box;
+}
+
+/* Filled filter date: room for clear X (right 36) + calendar adorn (right 8) */
+body.admin-app .ds-list-shell .ds-float-field-date.is-filled .ui-date-picker .ds-input-date-display,
+body.admin-app .ds-list-shell .ds-float-field-date.is-filled .ds-date-picker .ds-input-date-display {
+    padding-right: 4.5rem;
+}
+
+body.admin-app .ds-list-shell .ds-float-field:hover .ui-date-picker .ds-input-date-display,
+body.admin-app .ds-list-shell .ds-float-field:hover .ds-date-picker .ds-input-date-display {
+    border-color: var(--ds-control-bd-hover, var(--border));
+}
+
+body.admin-app .ds-list-shell .ds-float-field:focus-within .ui-date-picker .ds-input-date-display,
+body.admin-app .ds-list-shell .ds-float-field:focus-within .ds-date-picker .ds-input-date-display,
+body.admin-app .ds-list-shell .ds-float-field .ui-date-picker.is-open .ds-input-date-display,
+body.admin-app .ds-list-shell .ds-float-field .ds-date-picker.is-open .ds-input-date-display {
+    border-color: var(--ds-control-bd-focus, var(--brand-600, #4F46E5));
+    box-shadow: var(--ds-control-focus-halo, 0 0 0 2px color-mix(in srgb, var(--brand-600, #4F46E5) 24%, transparent));
+}
+
+/* Hide legacy FA calendar icon once enhanced (btn replaces it) */
+body.admin-app .ui-date-picker ~ .input-icon,
+body.admin-app .ds-date-picker ~ .input-icon,
+body.admin-app .input-icon-wrap.date-field:has(.ui-date-picker) > .input-icon,
+body.admin-app .input-icon-wrap.date-field:has(.ds-date-picker) > .input-icon {
+    display: none !important;
+}
+
+/* Compact table cells (.ds-inline-date / .is-compact) — kit chrome at 40px */
+body.admin-app .ui-date-picker.is-compact .ds-input-date-display,
+body.admin-app .ds-date-picker.is-compact .ds-input-date-display,
+body.admin-app .ds-inline-date .ui-date-picker .ds-input-date-display,
+body.admin-app .ds-inline-date .ds-date-picker .ds-input-date-display {
+    min-height: 40px;
+    height: 40px;
+    padding: 0 40px 0 12px;
+    border: 1px solid var(--ds-control-bd, rgba(145, 158, 171, 0.32));
+    border-radius: var(--radius-control, 8px);
+    background: var(--background, #fff);
+    color: var(--ink-800, #212b36);
+    font-size: 13px;
+    line-height: 20px;
+    box-sizing: border-box;
+}
+
+body.admin-app .ui-date-picker.is-compact:hover .ds-input-date-display,
+body.admin-app .ds-date-picker.is-compact:hover .ds-input-date-display,
+body.admin-app .ds-inline-date .ui-date-picker:hover .ds-input-date-display,
+body.admin-app .ds-inline-date .ds-date-picker:hover .ds-input-date-display {
+    border-color: var(--ds-control-bd-hover, var(--ink-800, #212b36));
+}
+
+body.admin-app .ui-date-picker.is-compact .ds-input-date-display:focus,
+body.admin-app .ui-date-picker.is-compact.is-open .ds-input-date-display,
+body.admin-app .ds-date-picker.is-compact .ds-input-date-display:focus,
+body.admin-app .ds-date-picker.is-compact.is-open .ds-input-date-display,
+body.admin-app .ds-inline-date .ui-date-picker .ds-input-date-display:focus,
+body.admin-app .ds-inline-date .ui-date-picker.is-open .ds-input-date-display,
+body.admin-app .ds-inline-date .ds-date-picker .ds-input-date-display:focus,
+body.admin-app .ds-inline-date .ds-date-picker.is-open .ds-input-date-display {
+    border-color: var(--ds-control-bd-focus, var(--brand-600, #4F46E5));
+    box-shadow: var(--ds-control-focus-halo, 0 0 0 1px var(--brand-600, #4F46E5));
+}
+
+body.admin-app .ui-date-picker.is-compact .ds-date-picker-btn,
+body.admin-app .ds-date-picker.is-compact .ds-date-picker-btn,
+body.admin-app .ds-inline-date .ui-date-picker .ds-date-picker-btn,
+body.admin-app .ds-inline-date .ds-date-picker .ds-date-picker-btn {
+    right: 4px;
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+}

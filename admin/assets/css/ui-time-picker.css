@@ -1,0 +1,288 @@
+/**
+ * Shared Design Kit time picker (sample `.ds-time-picker` / Visit time).
+ * Works in admin app + member portal booking forms.
+ */
+
+.ui-time-picker,
+.ds-time-picker {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+/* Lift float host above later siblings while the panel is open (parity with date picker) */
+.ds-field-float:has(.ui-time-picker.is-open),
+.ds-field-float:has(.ds-time-picker.is-open),
+.ds-float-field:has(.ui-time-picker.is-open),
+.ds-float-field:has(.ds-time-picker.is-open) {
+    z-index: 40;
+}
+
+.ui-time-picker .ds-input-adorn-wrap,
+.ds-time-picker .ds-input-adorn-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+body.admin-app .ui-time-picker .ds-input-time-display,
+body.admin-app .ds-time-picker .ds-input-time-display,
+body.admin-app .ds-field-float .ui-time-picker .ds-input-time-display,
+body.admin-app .ds-field-float .ds-time-picker .ds-input-time-display,
+body.member-portal .ui-time-picker .ds-input-time-display,
+body.member-portal .ds-time-picker .ds-input-time-display {
+    width: 100%;
+    padding-right: 52px;
+    cursor: text;
+    font-variant-numeric: tabular-nums;
+}
+
+body.admin-app .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-time-picker .ds-input-time-display::placeholder,
+body.admin-app .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ui-time-picker .ds-input-time-display::placeholder,
+body.member-portal .ds-field-float:not(.is-filled):not(.is-focused):not(.ds-field-float-always):not(:focus-within) .ds-time-picker .ds-input-time-display::placeholder {
+    color: transparent;
+}
+
+body.admin-app .ui-time-picker.is-open .ds-input-time-display,
+body.admin-app .ds-time-picker.is-open .ds-input-time-display,
+body.member-portal .ui-time-picker.is-open .ds-input-time-display,
+body.member-portal .ds-time-picker.is-open .ds-input-time-display {
+    color: var(--ink-800, var(--foreground, #212b36));
+}
+
+/* Clock adorn — kit `.ds-input-adorn-btn` */
+body.admin-app .ui-time-picker .ds-time-picker-btn,
+body.admin-app .ds-time-picker .ds-time-picker-btn,
+body.member-portal .ui-time-picker .ds-time-picker-btn,
+body.member-portal .ds-time-picker .ds-time-picker-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-600, #637381);
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+}
+
+body.admin-app .ui-time-picker:hover .ds-time-picker-btn,
+body.admin-app .ds-time-picker:hover .ds-time-picker-btn,
+body.admin-app .ds-field-float:hover .ds-time-picker-btn,
+body.member-portal .ui-time-picker:hover .ds-time-picker-btn,
+body.member-portal .ds-time-picker:hover .ds-time-picker-btn,
+body.member-portal .ds-field-float:hover .ds-time-picker-btn {
+    background: rgba(145, 158, 171, 0.08);
+    color: var(--ink-800, #212b36);
+}
+
+body.admin-app .ui-time-picker.is-open .ds-time-picker-btn,
+body.admin-app .ds-time-picker.is-open .ds-time-picker-btn,
+body.admin-app .ds-field-float:focus-within .ds-time-picker-btn,
+body.admin-app .ds-field-float.is-filled .ds-time-picker-btn,
+body.member-portal .ui-time-picker.is-open .ds-time-picker-btn,
+body.member-portal .ds-time-picker.is-open .ds-time-picker-btn,
+body.member-portal .ds-field-float:focus-within .ds-time-picker-btn,
+body.member-portal .ds-field-float.is-filled .ds-time-picker-btn {
+    color: var(--brand-ink, var(--brand-600, #4F46E5));
+}
+
+body.admin-app .ui-time-picker .ds-time-picker-panel,
+body.admin-app .ds-time-picker .ds-time-picker-panel,
+body.member-portal .ui-time-picker .ds-time-picker-panel,
+body.member-portal .ds-time-picker .ds-time-picker-panel {
+    position: absolute;
+    z-index: 100;
+    left: 0;
+    top: calc(100% + 4px);
+    width: 220px;
+    max-width: calc(100vw - 2rem);
+    padding: 6px;
+    background-color: #fff;
+    background-color: var(--background, #fff);
+    border-radius: 12px;
+    box-shadow: var(--shadow-dropdown, 0 0 2px 0 rgba(145, 158, 171, 0.24), -20px 20px 40px -4px rgba(145, 158, 171, 0.24));
+    box-sizing: border-box;
+    animation: ui-time-picker-in 0.15s ease-out;
+}
+
+body.admin-app .ui-time-picker .ds-time-picker-panel[hidden],
+body.admin-app .ds-time-picker .ds-time-picker-panel[hidden],
+body.member-portal .ui-time-picker .ds-time-picker-panel[hidden],
+body.member-portal .ds-time-picker .ds-time-picker-panel[hidden] {
+    display: none !important;
+}
+
+@keyframes ui-time-picker-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ds-time-picker-columns {
+    display: flex;
+    gap: 4px;
+}
+
+.ds-time-picker-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.ds-time-picker-scroll {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    border: none;
+    border-radius: var(--radius-control, 8px);
+    background: transparent;
+    color: var(--ink-500, #919eab);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.ds-time-picker-scroll:hover {
+    background: rgb(145 158 171 / 0.08);
+    color: var(--ink-800, #212b36);
+}
+
+.ds-time-picker-list {
+    max-height: 14rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 2px 0;
+}
+
+.ds-time-picker-option {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 6px;
+    border: none;
+    border-radius: var(--radius-control, 8px);
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 400;
+    color: var(--ink-800, var(--foreground, #212b36));
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.ds-time-picker-option:hover,
+.ds-time-picker-option.is-active {
+    background: rgb(145 158 171 / 0.08);
+}
+
+.ds-time-picker-option.is-selected {
+    background: var(--brand-soft, rgb(79 70 229 / 0.08));
+    color: var(--brand-ink, var(--brand-600, #4F46E5));
+    font-weight: 600;
+}
+
+.ds-time-picker-option.is-selected:hover,
+.ds-time-picker-option.is-selected.is-active {
+    background: var(--brand-soft-strong, rgb(79 70 229 / 0.12));
+}
+
+.ds-field.is-disabled .ds-time-picker .ds-input-time-display,
+.ds-field.is-disabled .ds-time-picker-btn,
+.ds-field.is-disabled .ui-time-picker .ds-input-time-display,
+.ds-field.is-disabled .ui-time-picker .ds-time-picker-btn {
+    cursor: not-allowed;
+}
+
+/* Booking calendar custom time row — compact kit float chrome (next to Slot dropdown) */
+.cal-custom-times {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+    padding-top: 6px; /* room for floated Start/End labels on the top border */
+}
+
+.cal-custom-times .ds-field.ds-field-float {
+    --form-input-h: 44px;
+    margin: 0;
+}
+
+/* Beat form-page 56px / 16px float inputs for the tight calendar strip */
+body.admin-app .cal-custom-times .ds-field-float .ds-input-time-display,
+body.member-portal .cal-custom-times .ds-field-float .ds-input-time-display {
+    min-height: var(--form-input-h);
+    height: var(--form-input-h);
+    padding: 10px 44px 10px 12px;
+    font-size: 14px;
+    line-height: 20px;
+    background: var(--background, #fff);
+}
+
+body.admin-app .cal-custom-times .ds-field-float > .ds-label-float,
+body.member-portal .cal-custom-times .ds-field-float > .ds-label-float {
+    left: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    max-width: calc(100% - 2.75rem);
+}
+
+body.admin-app .cal-custom-times .ds-field-float.is-filled > .ds-label-float,
+body.admin-app .cal-custom-times .ds-field-float.is-focused > .ds-label-float,
+body.admin-app .cal-custom-times .ds-field-float:focus-within > .ds-label-float,
+body.admin-app .cal-custom-times .ds-field-float:has(.ds-time-picker.is-open) > .ds-label-float,
+body.admin-app .cal-custom-times .ds-field-float:has(.ui-time-picker.is-open) > .ds-label-float,
+body.member-portal .cal-custom-times .ds-field-float.is-filled > .ds-label-float,
+body.member-portal .cal-custom-times .ds-field-float.is-focused > .ds-label-float,
+body.member-portal .cal-custom-times .ds-field-float:focus-within > .ds-label-float,
+body.member-portal .cal-custom-times .ds-field-float:has(.ds-time-picker.is-open) > .ds-label-float,
+body.member-portal .cal-custom-times .ds-field-float:has(.ui-time-picker.is-open) > .ds-label-float {
+    font-size: 11px;
+    line-height: 14px;
+}
+
+body.admin-app .cal-custom-times .ds-time-picker-btn,
+body.member-portal .cal-custom-times .ds-time-picker-btn {
+    width: 32px;
+    height: 32px;
+    right: 6px;
+    font-size: 14px;
+}
+
+@media (max-width: 520px) {
+    .cal-custom-times {
+        grid-template-columns: 1fr;
+    }
+}
+
+[data-theme="dark"] .ds-time-picker-panel,
+body.dark-mode .ds-time-picker-panel,
+.dark-theme .ds-time-picker-panel,
+.dark .ds-time-picker-panel {
+    background-color: var(--background, #1f2937);
+}
+
+[data-theme="dark"] .ds-time-picker-option,
+body.dark-mode .ds-time-picker-option {
+    color: var(--foreground, #f9fafb);
+}

@@ -1,0 +1,5 @@
+# Buddy Location - Coworking Space
+User-agent: *
+Allow: /
+
+Sitemap: https://buddylocation.com/sitemap.xml
