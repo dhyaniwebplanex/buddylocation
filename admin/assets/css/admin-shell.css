@@ -986,8 +986,8 @@
     height: 22px;
     padding: 0 7px;
     border-radius: 9999px;
-    background: rgb(145 158 171 / 0.16);
-    color: var(--ink-600, #637381);
+    background: #FFC238;
+    color: var(--ink-600, #091123);
     font-size: 12px;
     font-weight: 700;
     line-height: 22px;
